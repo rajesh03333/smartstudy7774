@@ -10,7 +10,6 @@ import {
   isSameDay,
 } from "date-fns";
 
-// ✅ Save Progress to Backend
 const saveProgressToBackend = async (
   dateKey,
   percentComplete,
@@ -56,7 +55,7 @@ const Dashboard = () => {
   const [quote, setQuote] = useState("");
   const [hasRestoredProgress, setHasRestoredProgress] = useState(false);
 
-  // ✅ Ask AI popup states
+ 
   const [showChat, setShowChat] = useState(false);
   const [aiQuestion, setAiQuestion] = useState("");
   const [aiAnswer, setAiAnswer] = useState("");

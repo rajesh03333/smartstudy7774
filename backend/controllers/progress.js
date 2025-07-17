@@ -3,7 +3,6 @@ const router = express.Router();
 const Progress = require('../models/progress');
 const authMiddleware = require('../middleware/authMiddleware');
 
-// POST /progress — Save or update progress
 router.post('/', authMiddleware, async (req, res) => {
   try {
     const { dateKey, percentageCompleted, completedTaskIndices, studyPlanId } = req.body;
@@ -13,7 +12,6 @@ router.post('/', authMiddleware, async (req, res) => {
       return res.status(400).json({ msg: "Missing studyPlanId or dateKey in request body" });
     }
 
-    // Try to find existing progress
     let progress = await Progress.findOne({
       user,
       date: dateKey,
@@ -21,12 +19,11 @@ router.post('/', authMiddleware, async (req, res) => {
     });
 
     if (progress) {
-      // Update existing
+    
       progress.percent = percentageCompleted;
       progress.completedTasks = completedTaskIndices;
       await progress.save();
     } else {
-      // Create new
       progress = new Progress({
         user,
         studyPlanId,
@@ -44,7 +41,6 @@ router.post('/', authMiddleware, async (req, res) => {
   }
 });
 
-// GET /progress — Get progress for a specific date & study plan
 router.get('/', authMiddleware, async (req, res) => {
   try {
     const user = req.user._id;
