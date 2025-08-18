@@ -1,5 +1,12 @@
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  useRef,
+} from "react";
 import { FaUserCircle, FaBell, FaCog } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 import {
   format,
   startOfWeek,
@@ -9,6 +16,9 @@ import {
   eachDayOfInterval,
   isSameDay,
 } from "date-fns";
+import { isBefore, isAfter, startOfDay } from "date-fns";
+
+const token = localStorage.getItem("token");
 
 const saveProgressToBackend = async (
   dateKey,
@@ -16,7 +26,6 @@ const saveProgressToBackend = async (
   completedTaskIndices,
   studyPlanId
 ) => {
-  const token = localStorage.getItem("token");
   try {
     const response = await fetch("http://localhost:5000/progress", {
       method: "POST",
@@ -42,6 +51,7 @@ const saveProgressToBackend = async (
 };
 
 const Dashboard = () => {
+  const navigate = useNavigate();
   const [userName, setUserName] = useState("");
   const [examName, setExamName] = useState("");
   const [examDate, setExamDate] = useState(new Date());
@@ -54,12 +64,13 @@ const Dashboard = () => {
   const [hasError, setHasError] = useState(false);
   const [quote, setQuote] = useState("");
   const [hasRestoredProgress, setHasRestoredProgress] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
 
- 
   const [showChat, setShowChat] = useState(false);
   const [aiQuestion, setAiQuestion] = useState("");
   const [aiAnswer, setAiAnswer] = useState("");
   const [isAsking, setIsAsking] = useState(false);
+  const profileMenuRef = useRef(null);
 
   const handleAskAI = async () => {
     if (!aiQuestion.trim()) return;
@@ -83,6 +94,28 @@ const Dashboard = () => {
     }
   };
 
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        profileMenuRef.current &&
+        !profileMenuRef.current.contains(event.target)
+      ) {
+        setShowProfileMenu(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate("/");
+  };
+
   const today = useMemo(() => new Date(), []);
   const todayKey = useMemo(() => format(today, "yyyy-MM-dd"), [today]);
   const daysLeft = Math.ceil((examDate - today) / (1000 * 60 * 60 * 24));
@@ -90,7 +123,30 @@ const Dashboard = () => {
   const quotes = [
     "Success is no accident. It is hard work and perseverance.",
     "Push yourself, because no one else is going to do it for you.",
+    "Don't watch the clock; do what it does. Keep going.",
+    "The future depends on what you do today.",
+    "Believe you can and you're halfway there.",
+    "Dream bigger. Do bigger.",
+    "Great things never come from comfort zones.",
+    "It always seems impossible until it's done.",
+    "Success doesn’t come from what you do occasionally, it comes from what you do consistently.",
+    "Work hard in silence, let your success make the noise.",
+    "Discipline is the bridge between goals and accomplishment.",
+    "The secret of getting ahead is getting started.",
+    "You don’t have to be great to start, but you have to start to be great.",
+    "Wake up with determination. Go to bed with satisfaction.",
+    "Little things make big days.",
+    "Doubt kills more dreams than failure ever will.",
+    "Stay positive. Work hard. Make it happen.",
+    "If it’s important to you, you’ll find a way. If not, you’ll find an excuse.",
+    "Success is the sum of small efforts, repeated day in and day out.",
+    "Don’t limit your challenges. Challenge your limits.",
   ];
+
+  const toCamelCase = (str) => {
+    if (!str) return "";
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+  };
 
   const fetchAllData = useCallback(async () => {
     setIsLoading(true);
@@ -257,9 +313,27 @@ const Dashboard = () => {
         </div>
         <h1 className="text-2xl font-bold">SmartStudy</h1>
         <div className="flex items-center space-x-4">
-          <FaBell className="text-xl text-gray-600" />
-          <FaCog className="text-xl text-gray-600" />
-          <FaUserCircle className="text-3xl text-gray-700" />
+          {/* <FaBell className="text-xl text-gray-600" />
+          <FaCog className="text-xl text-gray-600" /> */}
+          <div className="relative" ref={profileMenuRef}>
+            <button onClick={() => setShowProfileMenu((prev) => !prev)}>
+              <FaUserCircle className="text-3xl text-gray-700 cursor-pointer" />
+            </button>
+
+            {showProfileMenu && (
+              <div className="absolute right-0 mt-2 w-40 bg-white shadow-lg rounded-lg py-2 z-50 cursor-pointer ">
+                <h2 className="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm font-bold">
+                  {userName}
+                </h2>
+                <button
+                  className="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm cursor-pointer font-bold"
+                  onClick={handleLogout}
+                >
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -279,7 +353,7 @@ const Dashboard = () => {
                 >
                   <div>
                     <p className="font-medium">
-                      {task.task} ({task.subject})
+                      {task.task} {toCamelCase(task.subject)}
                     </p>
                     <p className="text-sm text-gray-600">{task.hours} hrs</p>
                   </div>
@@ -304,27 +378,14 @@ const Dashboard = () => {
           </div>
 
           {/* Subject Progress */}
-          <div className="bg-white p-6 rounded-xl shadow">
-            <h3 className="mb-4 font-semibold">Subject Progress</h3>
-            {subjects.map((subj, idx) => {
-              const subjPercent = Math.round(
-                (subj.completedHours / subj.totalHours) * 100
-              );
-              return (
-                <div key={idx} className="mb-3">
-                  <div className="flex justify-between text-sm mb-1">
-                    <span>{subj.name}</span>
-                    <span>{Math.min(subjPercent, 100)}%</span>
-                  </div>
-                  <div className="w-full h-2 bg-gray-200 rounded">
-                    <div
-                      className="h-2 rounded bg-green-400"
-                      style={{ width: `${Math.min(subjPercent, 100)}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
+          <div className="bg-white p-4 rounded-xl shadow">
+            <h3 className="font-semibold mb-2">Need Help?</h3>
+            <button
+              className="bg-purple-500 text-white px-4 py-2 rounded"
+              onClick={() => setShowChat(true)}
+            >
+              Ask AI
+            </button>
           </div>
 
           {/* Quick Task Add */}
@@ -353,7 +414,11 @@ const Dashboard = () => {
                 const dateKey = format(day, "yyyy-MM-dd");
                 const completion = completionMap[dateKey] ?? 0;
                 const isToday = isSameDay(day, today);
-                const isBeforeStart = day < startDate;
+                const isBeforeStart =
+                  !isSameDay(day, today) &&
+                  (isBefore(startOfDay(day), startOfDay(startDate)) ||
+                    isAfter(startOfDay(day), startOfDay(examDate)));
+
                 const bgColor = isBeforeStart
                   ? "bg-white text-gray-400"
                   : getCompletionColor(completion);
@@ -373,21 +438,10 @@ const Dashboard = () => {
             <h3 className="font-semibold mb-2">Motivation</h3>
             <p className="text-sm italic text-gray-700">"{quote}"</p>
           </div>
-
-          {/* Help */}
-          <div className="bg-white p-4 rounded-xl shadow">
-            <h3 className="font-semibold mb-2">Need Help?</h3>
-            <button
-              className="bg-purple-500 text-white px-4 py-2 rounded"
-              onClick={() => setShowChat(true)}
-            >
-              Ask AI
-            </button>
-          </div>
         </div>
       </div>
       {showChat && (
-        <div className="fixed bottom-4 right-4 w-80 bg-white shadow-xl rounded-xl p-4 border z-50">
+        <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] bg-white shadow-xl rounded-xl p-4 border z-50">
           <div className="flex justify-between items-center mb-2">
             <h3 className="font-bold text-purple-600">Ask AI</h3>
             <button
@@ -401,13 +455,14 @@ const Dashboard = () => {
               ❌
             </button>
           </div>
+
           <textarea
-            className="w-full border rounded p-2 text-sm"
-            rows={10}
+            className="w-full border rounded p-2 text-sm resize-none h-32"
             placeholder="Type your question..."
             value={aiQuestion}
             onChange={(e) => setAiQuestion(e.target.value)}
           />
+
           <button
             onClick={handleAskAI}
             disabled={isAsking}
@@ -415,8 +470,9 @@ const Dashboard = () => {
           >
             {isAsking ? "Thinking..." : "Ask"}
           </button>
+
           {aiAnswer && (
-            <div className="mt-3 p-2 bg-gray-100 text-sm rounded max-h-60 overflow-y-auto whitespace-pre-wrap">
+            <div className="mt-3 p-2 bg-gray-100 text-sm rounded h-40 overflow-y-auto whitespace-pre-wrap">
               {aiAnswer}
             </div>
           )}
@@ -426,4 +482,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default Dashboard; 

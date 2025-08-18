@@ -1,4 +1,4 @@
-const User = require("../models/User");
+const User = require('../models/User')
 const StudyPlan = require("../models/StudyPlan");
 const Progress = require("../models/progress");
 
@@ -23,7 +23,7 @@ exports.getDashboardData = async (req, res) => {
     let todayTasks = [];
     if (plan.source === "manual") {
       todayTasks = plan.manual?.subjectPlans?.map((subj) => ({
-        task: `Study ${subj.subject}`,
+        task: ``,
         subject: subj.subject,
         hours: subj.hours,
       })) || [];
@@ -57,4 +57,4 @@ exports.getDashboardData = async (req, res) => {
     console.error("Dashboard fetch error:", err.message);
     res.status(500).json({ msg: "Server error", error: err.message });
   }
-};
+}; 
