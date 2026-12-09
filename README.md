@@ -71,6 +71,18 @@ The goal of this project is to combine productivity planning and intelligent aca
 
 The AI module performs two major tasks:
 
+The backend uses Google's `@google/genai` SDK. Configure `GEMINI_API_KEY` and
+`GEMINI_MODEL` in `backend/.env` using `backend/.env.example` as a template.
+The key must remain server-side and must not be added to frontend environment
+files.
+
+Authenticated schedule endpoints are available under `/api/schedules`:
+
+- `GET /api/schedules` lists the signed-in student's schedules.
+- `GET /api/schedules/:id` loads one owned schedule.
+- `POST /api/schedules` creates a validated manual schedule.
+- `POST /api/schedules/generate` generates and saves one validated AI schedule.
+
 ### 1. Intelligent Schedule Generation
 Analyzes:
 - Available study hours

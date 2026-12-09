@@ -10,6 +10,7 @@ const studyplanRoutes=require('./routes/studyplanRoutes');
 const getDashboardData=require('./routes/dashboardRoutes');
 const progress=require('./routes/progressRoutes');
 const askAIRoute=require('./routes/askAI');
+const scheduleRoutes=require('./routes/scheduleRoutes');
 
 
 const port = process.env.PORT || 5000;
@@ -20,10 +21,14 @@ app.use(express.json());
 
 app.use('/auth',authRoutes);
 app.use('/studyplans', studyplanRoutes);
+app.use('/api/schedules', scheduleRoutes);
+app.get('/api/validate-token', authMiddleware, (req, res) => {
+  res.status(200).json({ success: true });
+});
 app.get("/profile", authMiddleware, (req, res) => {
   res.json({ msg: "Protected route", user: req.user });
 });
-app.use('/dashboard',getDashboardData);
+app.use('/dashboard', authMiddleware, getDashboardData);
 app.use('/progress',progress);
 app.use('/askAI',askAIRoute);
 

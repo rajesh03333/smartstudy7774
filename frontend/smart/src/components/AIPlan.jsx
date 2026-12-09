@@ -1,159 +1,101 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import bgImage from "./bg.jpg";
+
+const today = () => {
+  const date = new Date();
+  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+  return date.toISOString().slice(0, 10);
+};
 
 const AIPlan = () => {
-  const [examName, setExamName] = useState('');
-  const [examDate, setExamDate] = useState('');
-  const [subjects, setSubjects] = useState(['']);
-  const [difficulties, setDifficulties] = useState(['']);
-  const [availableHours, setAvailableHours] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
-
   const navigate = useNavigate();
+  const [name, setName] = useState("");
+  const [startDate, setStartDate] = useState(today);
+  const [durationDays, setDurationDays] = useState("14");
+  const [dailyAvailableHours, setDailyAvailableHours] = useState("4");
+  const [intensity, setIntensity] = useState("moderate");
+  const [subjects, setSubjects] = useState([{ name: "", difficulty: "3" }]);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState("");
 
-
-  const handleSubjectChange = (index, value) => {
-    const updated = [...subjects];
-    updated[index] = value;
-    setSubjects(updated);
+  const updateSubject = (index, field, value) => {
+    setSubjects((current) => current.map((subject, i) => i === index ? { ...subject, [field]: value } : subject));
   };
 
-  const handleDifficultyChange = (index, value) => {
-    const updated = [...difficulties];
-    updated[index] = value;
-    setDifficulties(updated);
-  };
-
-  const addSubject = () => {
-    setSubjects([...subjects, '']);
-    setDifficulties([...difficulties, '']);
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const subjectNames = [];
-    const difficultyObj = {};
-    subjects.forEach((s, i) => {
-      if (s.trim() !== '') {
-        subjectNames.push(s);
-        difficultyObj[s] = parseInt(difficulties[i]);
-      }
-    });
-
-    const payload = {
-      examName,
-      examDate,
-      hoursPerDay: parseInt(availableHours),
-      subjects: subjectNames,      
-      difficulty: difficultyObj, 
-    };
-
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError("");
     setIsGenerating(true);
-
     try {
-       const token = localStorage.getItem("token");
-      console.log("🎟️ Token:", token);
-      const res = await fetch("http://localhost:5000/studyplans/generate/ai", {
+      const response = await fetch("http://localhost:5000/api/schedules/generate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization:`Bearer ${token}`,
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          name,
+          startDate,
+          durationDays: Number(durationDays),
+          dailyAvailableHours: Number(dailyAvailableHours),
+          intensity,
+          subjects: subjects.map((subject) => ({
+            name: subject.name.trim(),
+            difficulty: Number(subject.difficulty),
+          })),
+        }),
       });
-
-      if (res.ok) {
-        setTimeout(() => {
-          navigate("/dashboard");
-        }, 1500);
-      } else {
-        alert("Failed to generate plan");
-        setIsGenerating(false);
-      }
-    } catch (err) {
-      console.error("Failed to generate plan", err);
-      alert("Something went wrong!");
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not generate schedule");
+      navigate(`/dashboard/${data.schedule._id}`);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
       setIsGenerating(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-white to-green-100 p-6 flex justify-center items-start">
-      <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow-lg w-full max-w-2xl">
-        <h2 className="text-2xl font-bold mb-4 text-center">AI Study Plan Generator</h2>
+    <div className="min-h-screen bg-cover bg-center px-4 py-10" style={{ backgroundImage: `url(${bgImage})` }}>
+      <form onSubmit={handleSubmit} className="mx-auto w-full max-w-2xl rounded-xl border border-white/20 bg-white/10 p-6 text-white shadow-lg backdrop-blur-lg">
+        <h1 className="mb-5 text-center text-2xl font-bold">AI Study Schedule Generator</h1>
+        <label className="mb-2 block font-semibold">Schedule name</label>
+        <input className="mb-4 w-full rounded border bg-white/10 p-2" value={name} onChange={(event) => setName(event.target.value)} required />
+        <div className="mb-4 grid gap-3 sm:grid-cols-2">
+          <label>Start date
+            <input className="mt-1 w-full rounded border bg-white/10 p-2" type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} required />
+          </label>
+          <label>Preparation duration (days)
+            <input className="mt-1 w-full rounded border bg-white/10 p-2" type="number" min="1" step="1" value={durationDays} onChange={(event) => setDurationDays(event.target.value)} required />
+          </label>
+          <label>Daily available study hours
+            <input className="mt-1 w-full rounded border bg-white/10 p-2" type="number" min="0.5" max="24" step="0.5" value={dailyAvailableHours} onChange={(event) => setDailyAvailableHours(event.target.value)} required />
+          </label>
+          <label>Learning intensity
+            <select className="mt-1 w-full rounded border bg-slate-800 p-2" value={intensity} onChange={(event) => setIntensity(event.target.value)}>
+              <option value="light">Light</option>
+              <option value="moderate">Moderate</option>
+              <option value="intensive">Intensive</option>
+            </select>
+          </label>
+        </div>
 
-        <label className="block mb-2 font-semibold">Exam Name</label>
-        <input
-          type="text"
-          value={examName}
-          onChange={(e) => setExamName(e.target.value)}
-          className="w-full p-2 border rounded mb-4"
-          required
-        />
-
-        <label className="block mb-2 font-semibold">Exam Date</label>
-        <input
-          type="date"
-          value={examDate}
-          onChange={(e) => setExamDate(e.target.value)}
-          className="w-full p-2 border rounded mb-4"
-          required
-        />
-
-        <label className="block mb-2 font-semibold">Total Available Hours</label>
-        <input
-          type="number"
-          min={1}
-          value={availableHours}
-          onChange={(e) => setAvailableHours(e.target.value)}
-          className="w-full p-2 border rounded mb-4"
-          required
-        />
-
-        <h3 className="font-semibold mb-2">Subjects & Difficulty (1=Easy, 5=Hard)</h3>
-        {subjects.map((subj, index) => (
-          <div key={index} className="flex gap-2 mb-3">
-            <input
-              type="text"
-              value={subj}
-              onChange={(e) => handleSubjectChange(index, e.target.value)}
-              placeholder="Subject Name"
-              className="flex-1 p-2 border rounded"
-              required
-            />
-            <input
-              type="number"
-              min="1"
-              max="5"
-              value={difficulties[index] || ''}
-              onChange={(e) => handleDifficultyChange(index, e.target.value)}
-              placeholder="1-5"
-              className="w-20 p-2 border rounded"
-              required
-            />
+        <h2 className="mb-2 font-semibold">Subjects and difficulty (1–5)</h2>
+        {subjects.map((subject, index) => (
+          <div className="mb-2 flex gap-2" key={`subject-${index}`}>
+            <input className="min-w-0 flex-1 rounded border bg-white/10 p-2" aria-label={`Subject ${index + 1}`} placeholder="Subject name" value={subject.name} onChange={(event) => updateSubject(index, "name", event.target.value)} required />
+            <input className="w-24 rounded border bg-white/10 p-2" aria-label={`Difficulty ${index + 1}`} type="number" min="1" max="5" step="1" value={subject.difficulty} onChange={(event) => updateSubject(index, "difficulty", event.target.value)} required />
+            {subjects.length > 1 && <button type="button" className="rounded border px-3" onClick={() => setSubjects((current) => current.filter((_, i) => i !== index))} aria-label={`Remove subject ${index + 1}`}>×</button>}
           </div>
         ))}
-        <button
-          type="button"
-          onClick={addSubject}
-          className="text-blue-600 text-sm mb-4"
-        >
-          + Add Another Subject
-        </button>
+        <button type="button" className="mb-5 text-blue-200" onClick={() => setSubjects((current) => [...current, { name: "", difficulty: "3" }])}>+ Add subject</button>
 
-        <button
-          type="submit"
-          className="w-full bg-green-500 text-white py-2 rounded font-semibold hover:bg-green-600 transition"
-        >
-          {isGenerating ? "Generating Plan..." : "Generate Plan"}
+        {error && <p role="alert" className="mb-4 rounded bg-red-900/70 p-3">{error}</p>}
+        <button className="w-full rounded bg-green-600 py-2 font-semibold disabled:opacity-60" type="submit" disabled={isGenerating}>
+          {isGenerating ? "Generating schedule..." : "Generate schedule"}
         </button>
-
-        {isGenerating && (
-          <div className="mt-6 bg-gray-100 p-4 rounded text-center text-sm text-gray-700">
-            Please wait while we generate your AI-powered study plan...
-          </div>
-        )}
+        {isGenerating && <p role="status" className="mt-3 text-center">Generating and validating one schedule...</p>}
       </form>
     </div>
   );

@@ -6,7 +6,7 @@ import React, {
   useRef,
 } from "react";
 import { FaUserCircle, FaBell, FaCog } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   format,
   startOfWeek,
@@ -18,7 +18,10 @@ import {
 } from "date-fns";
 import { isBefore, isAfter, startOfDay } from "date-fns";
 
-const token = localStorage.getItem("token");
+const parseLocalDate = (value) => {
+  const [year, month, day] = String(value).slice(0, 10).split("-").map(Number);
+  return new Date(year, month - 1, day);
+};
 
 const saveProgressToBackend = async (
   dateKey,
@@ -31,7 +34,7 @@ const saveProgressToBackend = async (
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
       body: JSON.stringify({
         dateKey,
@@ -52,11 +55,11 @@ const saveProgressToBackend = async (
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const { scheduleId } = useParams();
   const [userName, setUserName] = useState("");
   const [examName, setExamName] = useState("");
   const [examDate, setExamDate] = useState(new Date());
   const [startDate, setStartDate] = useState(new Date());
-  const [subjects, setSubjects] = useState([]);
   const [todayTasks, setTodayTasks] = useState([]);
   const [completionMap, setCompletionMap] = useState({});
   const [studyPlanId, setStudyPlanId] = useState(null);
@@ -73,26 +76,43 @@ const Dashboard = () => {
   const profileMenuRef = useRef(null);
 
   const handleAskAI = async () => {
-    if (!aiQuestion.trim()) return;
-    setIsAsking(true);
-    try {
-      const response = await fetch("http://localhost:5000/askAI", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-        body: JSON.stringify({ question: aiQuestion }),
-      });
+  if (!aiQuestion.trim()) return;
+  setIsAsking(true);
 
-      const data = await response.json();
-      setAiAnswer(data.answer || "No answer received.");
-    } catch (err) {
-      setAiAnswer("Something went wrong. Try again.");
-    } finally {
-      setIsAsking(false);
-    }
-  };
+  const startTime = performance.now(); // ⏱ start latency
+
+ try {
+  const response = await fetch("http://localhost:5000/askAI", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
+    body: JSON.stringify({ question: aiQuestion }),
+  });
+
+  const data = await response.json();
+
+  const endTime = performance.now();
+  const latencyMs = Math.round(endTime - startTime);
+
+  const finalAnswer =
+    typeof data.answer === "string" && data.answer.trim().length > 0
+      ? data.answer.trim()
+      : "I couldn’t generate a clear answer, but feel free to rephrase your question.";
+
+  setAiAnswer(`${finalAnswer}\n\n⏱ ${latencyMs} ms`);
+  setAiQuestion(""); // Clear the question after getting an answer
+} catch {
+  setAiAnswer(
+    "Something went wrong while contacting the AI. Please try again in a moment."
+  );
+} finally {
+  setIsAsking(false);
+}
+  }
+
+
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -120,7 +140,7 @@ const Dashboard = () => {
   const todayKey = useMemo(() => format(today, "yyyy-MM-dd"), [today]);
   const daysLeft = Math.ceil((examDate - today) / (1000 * 60 * 60 * 24));
 
-  const quotes = [
+  const quotes = useMemo(() => [
     "Success is no accident. It is hard work and perseverance.",
     "Push yourself, because no one else is going to do it for you.",
     "Don't watch the clock; do what it does. Keep going.",
@@ -141,7 +161,7 @@ const Dashboard = () => {
     "If it’s important to you, you’ll find a way. If not, you’ll find an excuse.",
     "Success is the sum of small efforts, repeated day in and day out.",
     "Don’t limit your challenges. Challenge your limits.",
-  ];
+  ], []);
 
   const toCamelCase = (str) => {
     if (!str) return "";
@@ -154,18 +174,49 @@ const Dashboard = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const dashboardRes = await fetch("http://localhost:5000/dashboard/data", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      if (!dashboardRes.ok) throw new Error("Dashboard fetch failed");
-
-      const dashboardData = await dashboardRes.json();
+      let dashboardData;
+      if (scheduleId) {
+        const scheduleRes = await fetch(`http://localhost:5000/api/schedules/${scheduleId}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const scheduleResponse = await scheduleRes.json();
+        if (!scheduleRes.ok) throw new Error(scheduleResponse.error || "Schedule fetch failed");
+        const schedule = scheduleResponse.schedule;
+        const dateKey = (value) => String(value).slice(0, 10);
+        const savedTasks = (schedule.tasks || [])
+          .filter((task) => dateKey(task.scheduledDate) === todayKey)
+          .map((task) => ({
+            task: task.topic || "",
+            subject: task.subject,
+            hours: task.duration,
+          }));
+        const legacyTasks = schedule.aiPlan?.[todayKey] ||
+          schedule.manual?.subjectPlans?.map((subject) => ({
+            task: "",
+            subject: subject.subject,
+            hours: subject.hours,
+          })) || [];
+        dashboardData = {
+          name: schedule.user?.name || "",
+          examName: schedule.name || schedule.examName,
+          examDate: schedule.endDate || schedule.examDate,
+          startDate: schedule.startDate,
+          subjects: schedule.subjects || [],
+          todayTasks: savedTasks.length ? savedTasks : legacyTasks,
+          completionMap: {},
+          studyPlanId: schedule._id,
+        };
+      } else {
+        const dashboardRes = await fetch("http://localhost:5000/dashboard/data", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!dashboardRes.ok) throw new Error("Dashboard fetch failed");
+        dashboardData = await dashboardRes.json();
+      }
       setUserName(dashboardData.name);
       setExamName(dashboardData.examName);
-      setExamDate(new Date(dashboardData.examDate));
-      setStartDate(new Date(dashboardData.startDate));
-      setSubjects(dashboardData.subjects);
+      setExamDate(scheduleId ? parseLocalDate(dashboardData.examDate) : new Date(dashboardData.examDate));
+      setStartDate(scheduleId ? parseLocalDate(dashboardData.startDate) : new Date(dashboardData.startDate));
       setCompletionMap(dashboardData.completionMap || {});
       setStudyPlanId(dashboardData.studyPlanId);
 
@@ -194,12 +245,12 @@ const Dashboard = () => {
     } finally {
       setIsLoading(false);
     }
-  }, [todayKey]);
+  }, [scheduleId, todayKey]);
 
   useEffect(() => {
     fetchAllData();
     setQuote(quotes[Math.floor(Math.random() * quotes.length)]);
-  }, [fetchAllData]);
+  }, [fetchAllData, quotes]);
 
   const toggleTask = useCallback((index) => {
     setTodayTasks((prevTasks) =>
@@ -311,7 +362,12 @@ const Dashboard = () => {
         <div className="text-lg font-bold">
           {examName} in {daysLeft} days
         </div>
-        <h1 className="text-2xl font-bold">SmartStudy</h1>
+        <div className="flex items-center gap-3">
+          <h1 className="text-2xl font-bold">SmartStudy</h1>
+          <button className="rounded bg-indigo-600 px-3 py-2 text-sm text-white" onClick={() => navigate("/schedules")}>
+            My schedules
+          </button>
+        </div>
         <div className="flex items-center space-x-4">
           {/* <FaBell className="text-xl text-gray-600" />
           <FaCog className="text-xl text-gray-600" /> */}

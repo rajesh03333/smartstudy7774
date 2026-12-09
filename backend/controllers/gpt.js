@@ -1,125 +1,68 @@
-const axios = require("axios");
 const dayjs = require("dayjs");
-require("dotenv").config();
+const { generateText } = require("../services/aiService");
 
-const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
-
-async function generateAndSaveStudyPlan(data) {
-  console.log("📬 Generating study plan...");
-
+function buildStudyPlanPrompt(data) {
   const { examName, examDate, subjects, hoursPerDay, difficulty } = data;
-  console.log("Request payload:", data);
-
-  const subjectList = Object.keys(subjects);
-
   const difficultyStr = Object.entries(difficulty)
     .map(([sub, diff]) => `${sub}: ${diff}`)
     .join(", ");
+  const todayStr = data.startDate
+    ? dayjs(data.startDate).format("YYYY-MM-DD")
+    : dayjs().format("YYYY-MM-DD");
 
-  const todayStr = dayjs().format("YYYY-MM-DD");
+  return `
+SYSTEM INSTRUCTION:
+You are a strict JSON generator.
+You MUST return raw JSON only.
+DO NOT wrap the output in \`\`\`json or \`\`\`.
+DO NOT add explanations, comments, or text.
 
-  const prompt = `
-You are an AI assistant that only outputs valid JSON.
+TASK:
+Generate a personalized study plan using ONLY the data below.
 
-Generate a personalized study plan for the following:
+INPUT:
+Exam name: ${examName}
+Exam date: ${examDate}
+Subjects (use EXACT spelling and casing): ${subjects.join(", ")}
+Daily study hours: ${hoursPerDay}
+Subject difficulty (1 = easiest, 5 = hardest):
+${difficultyStr}
 
-- Exam: ${examName}
-- Exam Date: ${examDate}
-- Subjects (use EXACTLY as given, no changes in name or additions): ${subjects.join(
-    ", "
-  )}
-- Exactly ${hoursPerDay} hours per day
-- Subject difficulty (1 = easiest, 5 = hardest): ${difficultyStr}
+RULES (MUST FOLLOW ALL):
+1. Use ONLY the subjects listed above. Do NOT add, remove, rename, or modify subjects.
+2. Subject names must match EXACTLY as provided.
+3. Each day must include ALL subjects.
+4. Total study time per day MUST equal exactly ${hoursPerDay} hours.
+5. Harder subjects (difficulty 5) must get more time than easier ones (difficulty 1).
+6. Start from today's date (${todayStr}) and include every date up to and including ${examDate}.
+7. Use date keys in YYYY-MM-DD format.
+8. Use only numeric hour values with .00 or .50 decimals.
+9. Output ONLY valid JSON — no markdown, no backticks, no extra text.
 
-Rules:
-1. Use ONLY the subjects listed above. DO NOT ADD or guess any new subjects (e.g., Physics, Language) that are not present in the input list.
-2. Use the subject names **EXACTLY as provided** — do not reformat, rename, or change casing. For example, if it's "maths", do not output "Math" or "Mathematics".
-3. Every day (from today to the exam date) must include **all listed subjects**, with hours proportionally distributed based on difficulty.
-4. Each day's total study time must be **exactly ${hoursPerDay} hours**.
-5. Allocate time so harder subjects (difficulty 5) get more time, and easier ones (difficulty 1) get less.
-6. Output STRICTLY valid JSON. No markdown, no pre-text, no explanation.
-7. Use **actual date strings in YYYY-MM-DD format** as keys. For example:
-
+OUTPUT FORMAT (EXAMPLE ONLY — DO NOT COPY VALUES):
 {
   "2025-07-06": [
-    { "subject": "maths", "hours": 3.00 }
+    { "subject": "maths", "hours": 3.00 },
+    { "subject": "physics", "hours": 2.00 }
   ]
 }
 
-8. Start from today's date (${todayStr}) and continue up to and including the exam date (${examDate}).
-9. Output must include a separate entry for each date.
-10. Use only 2 decimal formats (.00 or .50) for hours.
-11. Again, do not add, rename, or omit any subject. Follow the input list exactly.
+FINAL REMINDER:
+Return RAW JSON only.
+Do NOT use \`\`\`json or \`\`\`.
 `;
+}
 
+async function generateStudyPlan(data, textGenerator = generateText) {
+  const prompt = buildStudyPlanPrompt(data);
+  const text = await textGenerator(prompt);
   try {
-    const response = await axios.post(
-      "https://openrouter.ai/api/v1/chat/completions",
-      {
-        model: "mistralai/mistral-7b-instruct",
-        messages: [{ role: "user", content: prompt }],
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-      }
-    );
-
-    const generatedText = response.data.choices[0].message.content;
-    console.log("📦 Raw AI response: ", generatedText);
-
-    const cleanedText = generatedText.replace(/,\s*([}\]])/g, "$1");
-
-    let parsedPlan;
-    try {
-      parsedPlan = JSON.parse(cleanedText);
-      console.log("✅ Parsed study plan:", JSON.stringify(parsedPlan, null, 2));
-    } catch (error) {
-      console.error(
-        "❌ Invalid JSON from AI:",
-        error.message,
-        "\n",
-        cleanedText
-      );
-      throw new Error("Failed to parse JSON");
-    }
-
-    try {
-      const token = data.token;
-      const saveResponse = await axios.post(
-        "http://localhost:5000/studyplans/create/ai",
-        {
-          ...data,
-          startDate: new Date(),
-          aiPlan: parsedPlan,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${data.token}`, // ✅ Send token here!
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      console.log("✅ Study plan saved successfully:", saveResponse.data);
-    } catch (err) {
-      console.error(
-        "❌ POST to backend failed:",
-        err.response?.data || err.message
-      );
-    }
-  } catch (error) {
-    if (error.response) {
-      console.error("❌ OpenRouter Response Error:", {
-        status: error.response.status,
-        data: error.response.data,
-      });
-    } else {
-      console.error("❌ OpenRouter General Error:", error.message);
-    }
+    return JSON.parse(text);
+  } catch {
+    const error = new Error("Gemini returned invalid JSON");
+    error.statusCode = 502;
+    throw error;
   }
 }
 
-module.exports = generateAndSaveStudyPlan;
+module.exports = { buildStudyPlanPrompt, generateStudyPlan };

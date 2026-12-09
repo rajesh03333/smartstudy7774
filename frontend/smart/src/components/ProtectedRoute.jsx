@@ -9,7 +9,7 @@ const ProtectedRoute = ({ children }) => {
 
     const validateToken = async () => {
       try {
-        const res = await fetch("/api/validate-token", {
+        const res = await fetch("http://localhost:5000/api/validate-token", {
           headers: {
             Authorization: `Bearer ${token}`,
           },

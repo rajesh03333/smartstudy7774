@@ -6,6 +6,7 @@ import AIPlan from "./components/AIPlan";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { Route, Routes } from "react-router-dom";
 import CustomPlan from "./components/CustomPlan";
+import Schedules from "./components/Schedules";
 
 function App() {
   return (
@@ -20,10 +21,18 @@ function App() {
         }
       />
       <Route
-        path="/dashboard"
+        path="/dashboard/:scheduleId?"
         element={
           <ProtectedRoute>
             <Dashboard/>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/schedules"
+        element={
+          <ProtectedRoute>
+            <Schedules />
           </ProtectedRoute>
         }
       />

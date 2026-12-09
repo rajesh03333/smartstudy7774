@@ -5,14 +5,16 @@ const Progress = require("../models/progress");
 exports.getDashboardData = async (req, res) => {
   try {
     const userId = req.user.id;
-
+    // console.log(userId);
 
     const user = await User.findById(userId).select("name email");
+    // console.log(user);
     if (!user) {
       return res.status(404).json({ msg: "User not found" });
     }
 
     const plan = await StudyPlan.findOne({ user: userId }).sort({ createdAt: -1 });
+    // console.log(plan);
     if (!plan) {
       return res.status(404).json({ msg: "No study plan found" });
     }
@@ -52,6 +54,8 @@ exports.getDashboardData = async (req, res) => {
       taskProgressMap: completedTaskIndicesMap,
       studyPlanId: plan._id,
     });
+
+    // console.log(res);
 
   } catch (err) {
     console.error("Dashboard fetch error:", err.message);

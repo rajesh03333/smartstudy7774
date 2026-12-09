@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import PlanModeSelection from "./PlanModeSelection";
 import { useNavigate } from "react-router-dom";
+import bgImage from "./bg.jpg"; // Assuming bg.jpg is in the same folder
 
 const AuthForm = () => {
   const [isSignup, setIsSignup] = useState(false);
@@ -39,11 +40,11 @@ const AuthForm = () => {
         },
       });
       const token = response.data.token;
-      const user=response.data.user;
+      const user = response.data.user;
       if (token && user) {
-        localStorage.setItem("token", token); 
-        localStorage.setItem("userId",user._id);
-        localStorage.setItem("userName",user.name);
+        localStorage.setItem("token", token);
+        localStorage.setItem("userId", user._id);
+        localStorage.setItem("userName", user.name);
       }
       setIsError(false);
       setResponseMessage(response.data.msg || "Success! You're logged in.");
@@ -64,44 +65,53 @@ const AuthForm = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200">
-      <div className="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
-        <h2 className="text-2xl font-bold text-center mb-6">
+    <div
+      className="min-h-screen flex items-center justify-center bg-cover bg-center"
+      style={{ backgroundImage: `url(${bgImage})` }}
+    >
+      <div className="p-8 rounded-xl shadow-lg w-full max-w-md bg-white/5 border border-white/20 backdrop-blur-lg">
+        <h2 className="text-2xl font-bold text-center mb-6 text-white">
           {isSignup ? "Sign Up" : "Log In"} to SmartStudy
         </h2>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           {isSignup && (
             <div>
-              <label className="block font-semibold mb-1">Name</label>
+              <label className="block font-semibold mb-1 text-white">Name</label>
               <input
                 type="text"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full border p-2 rounded"
+                className="w-full border p-2 rounded bg-white/10 text-white placeholder-gray-300"
               />
             </div>
           )}
+
           <div>
-            <label className="block font-semibold mb-1">Email</label>
+            <label className="block font-semibold mb-1 text-white">Email</label>
             <input
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full border p-2 rounded"
+              className="w-full border p-2 rounded bg-white/10 text-white placeholder-gray-300"
             />
           </div>
+
           <div>
-            <label className="block font-semibold mb-1">Password</label>
+            <label className="block font-semibold mb-1 text-white">
+              Password
+            </label>
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
-              className="w-full border p-2 rounded"
+              className="w-full border p-2 rounded bg-white/10 text-white placeholder-gray-300"
             />
           </div>
+
           <button
             type="submit"
             className="w-full bg-purple-600 text-white py-2 rounded font-semibold hover:bg-purple-700"
@@ -110,14 +120,14 @@ const AuthForm = () => {
           </button>
         </form>
 
-        <p className="text-sm text-center mt-4">
+        <p className="text-sm text-center mt-4 text-white">
           {isSignup ? "Already have an account?" : "Don't have an account?"}{" "}
           <button
             onClick={() => {
               setIsSignup(!isSignup);
               setResponseMessage(null);
             }}
-            className="text-blue-600 hover:underline"
+            className="text-blue-400 hover:underline"
           >
             {isSignup ? "Log In" : "Sign Up"}
           </button>
@@ -131,7 +141,7 @@ const AuthForm = () => {
                 : "bg-green-100 text-green-800"
             }`}
           >
-            <strong>{isError ? "Error" : "Success"}:</strong>{" "}
+            <strong>{isError ? "Error" : "Success"}:</strong>
             <pre className="whitespace-pre-wrap break-all mt-1">
               {responseMessage}
             </pre>

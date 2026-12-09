@@ -15,6 +15,13 @@ const StudyPlanSchema = new mongoose.Schema({
     type: Date,
     required: true,
   },
+  name: {
+    type: String,
+    trim: true,
+  },
+  endDate: {
+    type: Date,
+  },
   subjects: {
     type: [String], 
     required: false,
@@ -34,7 +41,7 @@ const StudyPlanSchema = new mongoose.Schema({
   },
   difficulty: {     
     type: Map,
-    of: String,
+    of: Number,
     required: false,
   },
   startDate: {
@@ -49,6 +56,26 @@ const StudyPlanSchema = new mongoose.Schema({
   manual: {
     type:Object,
     required: false,
+  },
+  tasks: [{
+    subject: { type: String, required: true },
+    topic: { type: String, default: "" },
+    scheduledDate: { type: Date, required: true },
+    duration: { type: Number, required: true, min: 0.000001 },
+  }],
+  planType: {
+    type: String,
+    enum: ["manual", "ai"],
+  },
+  status: {
+    type: String,
+    default: "active",
+  },
+  intensity: {
+    type: String,
+  },
+  preparationDuration: {
+    type: Number,
   },
 }, { timestamps: true });
 
