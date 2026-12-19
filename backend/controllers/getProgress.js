@@ -24,11 +24,13 @@ const getProgress = async (req, res) => {
       res.status(200).json({
         percentageCompleted: progress.percent,
         completedTaskIndices: progress.completedTasks || [],
+        completedTaskIds: progress.completedTaskIds || [],
       });
     } else {
       res.status(200).json({
         percentageCompleted: 0,
         completedTaskIndices: [],
+        completedTaskIds: [],
       });
     }
   } catch (err) {

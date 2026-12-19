@@ -13,6 +13,7 @@ const CustomPlan = () => {
   const [name, setName] = useState("");
   const [startDate, setStartDate] = useState(today);
   const [endDate, setEndDate] = useState("");
+  const [dailyAvailableHours, setDailyAvailableHours] = useState("4");
   const [subjects, setSubjects] = useState([{ name: "", difficulty: "3" }]);
   const [tasks, setTasks] = useState([{ subject: "", topic: "", scheduledDate: "", duration: "" }]);
   const [isSaving, setIsSaving] = useState(false);
@@ -40,6 +41,7 @@ const CustomPlan = () => {
           name,
           startDate,
           endDate,
+          dailyAvailableHours: Number(dailyAvailableHours),
           subjects: subjects.map((subject) => ({
             name: subject.name.trim(),
             difficulty: Number(subject.difficulty),
@@ -74,6 +76,18 @@ const CustomPlan = () => {
             <input className="mt-1 w-full rounded border bg-white/10 p-2" type="date" min={startDate} value={endDate} onChange={(event) => setEndDate(event.target.value)} required />
           </label>
         </div>
+        <label className="mb-5 block">Daily available study hours
+          <input
+            className="mt-1 w-full rounded border bg-white/10 p-2"
+            type="number"
+            min="0.5"
+            max="24"
+            step="0.5"
+            value={dailyAvailableHours}
+            onChange={(event) => setDailyAvailableHours(event.target.value)}
+            required
+          />
+        </label>
 
         <h2 className="mb-2 font-semibold">Subjects and difficulty (1–5)</h2>
         {subjects.map((subject, index) => (

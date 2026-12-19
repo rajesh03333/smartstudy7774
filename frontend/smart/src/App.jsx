@@ -7,6 +7,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import { Route, Routes } from "react-router-dom";
 import CustomPlan from "./components/CustomPlan";
 import Schedules from "./components/Schedules";
+import Documents from "./components/Documents";
 
 function App() {
   return (
@@ -49,6 +50,14 @@ function App() {
       element={
         <ProtectedRoute>
           <CustomPlan/>
+        </ProtectedRoute>
+      }
+      />
+      <Route
+      path="/documents"
+      element={
+        <ProtectedRoute>
+          <Documents />
         </ProtectedRoute>
       }
       />

@@ -40,6 +40,9 @@ const Schedules = () => {
             <p className="mt-1 text-gray-600">View and manage your saved schedules.</p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <button className="rounded bg-emerald-600 px-4 py-2 text-white" onClick={() => navigate("/documents")}>
+              Notes
+            </button>
             <button className="rounded bg-blue-600 px-4 py-2 text-white" onClick={() => navigate("/custom-plan")}>
               Create manually
             </button>

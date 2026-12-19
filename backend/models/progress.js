@@ -20,6 +20,10 @@ const progressSchema=new mongoose.Schema({
         type: [Number], 
         default: [] 
     },
+    completedTaskIds: {
+      type: [String],
+      default: [],
+    },
 },
     {
         timestamps:true

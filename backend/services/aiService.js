@@ -1,6 +1,8 @@
 const { GoogleGenAI } = require("@google/genai");
 
-function createTextGenerator(client, getModel = () => process.env.GEMINI_MODEL) {
+function createTextGenerator(client, getModel = () =>
+  process.env.GEMINI_GENERATION_MODEL || process.env.GEMINI_MODEL
+) {
   return async function generateText(prompt) {
     const model = getModel();
     if (!model) {
@@ -28,7 +30,8 @@ function createTextGenerator(client, getModel = () => process.env.GEMINI_MODEL) 
 }
 
 async function generateText(prompt) {
-  if (!process.env.GEMINI_API_KEY || !process.env.GEMINI_MODEL) {
+  if (!process.env.GEMINI_API_KEY ||
+    !(process.env.GEMINI_GENERATION_MODEL || process.env.GEMINI_MODEL)) {
     const error = new Error("Gemini is not configured");
     error.statusCode = 500;
     throw error;

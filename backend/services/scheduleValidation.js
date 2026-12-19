@@ -96,6 +96,13 @@ function validateManualSchedule(body) {
 
   const startDate = parseDate(body.startDate, "Start date");
   const endDate = parseDate(body.endDate, "End date");
+  const dailyAvailableHours = body.dailyAvailableHours === undefined
+    ? null
+    : Number(body.dailyAvailableHours);
+  if (dailyAvailableHours !== null &&
+      (!Number.isFinite(dailyAvailableHours) || dailyAvailableHours <= 0 || dailyAvailableHours > 24)) {
+    throw requestError("Daily available hours must be greater than 0 and no more than 24");
+  }
   const dates = new Set(dateList(startDate, endDate));
   const subjects = normalizeSubjects(body.subjects);
   const subjectNames = new Set(subjects.map(({ name: subjectName }) => subjectName));
@@ -124,7 +131,7 @@ function validateManualSchedule(body) {
     seen.add(key);
   }
 
-  return { name, startDate, endDate, subjects, tasks };
+  return { name, startDate, endDate, subjects, tasks, dailyAvailableHours };
 }
 
 function validateGeneratedPlan(plan, input) {

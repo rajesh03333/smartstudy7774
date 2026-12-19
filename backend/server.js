@@ -11,6 +11,10 @@ const getDashboardData=require('./routes/dashboardRoutes');
 const progress=require('./routes/progressRoutes');
 const askAIRoute=require('./routes/askAI');
 const scheduleRoutes=require('./routes/scheduleRoutes');
+const sessionRoutes=require('./routes/sessionRoutes');
+const taskRoutes=require('./routes/taskRoutes');
+const documentRoutes=require('./routes/documentRoutes');
+const ragRoutes=require('./routes/ragRoutes');
 
 
 const port = process.env.PORT || 5000;
@@ -22,6 +26,10 @@ app.use(express.json());
 app.use('/auth',authRoutes);
 app.use('/studyplans', studyplanRoutes);
 app.use('/api/schedules', scheduleRoutes);
+app.use('/api/sessions', sessionRoutes);
+app.use('/api/tasks', taskRoutes);
+app.use('/api/documents', documentRoutes);
+app.use('/api/rag', ragRoutes);
 app.get('/api/validate-token', authMiddleware, (req, res) => {
   res.status(200).json({ success: true });
 });
@@ -43,3 +51,5 @@ app.listen(port,()=>
 {
     console.log(`Server is running at port ${port}`);
 });
+
+module.exports = app;

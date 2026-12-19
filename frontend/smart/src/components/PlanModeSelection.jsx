@@ -39,6 +39,12 @@ const PlanModeSelection = () => {
           >
             View Saved Schedules
           </button>
+          <button
+            onClick={() => navigate('/documents')}
+            className="w-full border border-white/50 text-white font-semibold py-3 rounded-lg hover:bg-white/10 transition duration-300"
+          >
+            Notes & Documents
+          </button>
         </div>
       </div>
     </div>

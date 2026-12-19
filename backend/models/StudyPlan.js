@@ -62,6 +62,11 @@ const StudyPlanSchema = new mongoose.Schema({
     topic: { type: String, default: "" },
     scheduledDate: { type: Date, required: true },
     duration: { type: Number, required: true, min: 0.000001 },
+    rescheduleHistory: [{
+      originalDate: { type: String, required: true },
+      newDate: { type: String, required: true },
+      rescheduledAt: { type: Date, required: true, default: Date.now },
+    }],
   }],
   planType: {
     type: String,

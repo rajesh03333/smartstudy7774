@@ -50,6 +50,7 @@ router.post("/", async (req, res) => {
       examDate: new Date(`${input.endDate}T00:00:00.000Z`),
       subjects: input.subjects.map(({ name }) => name),
       difficulty: Object.fromEntries(input.subjects.map(({ name, difficulty }) => [name, difficulty])),
+      hoursPerDay: input.dailyAvailableHours,
       tasks: input.tasks.map((task) => ({
         ...task,
         scheduledDate: new Date(`${task.scheduledDate}T00:00:00.000Z`),
