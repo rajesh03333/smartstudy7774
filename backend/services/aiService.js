@@ -1,9 +1,9 @@
 const { GoogleGenAI } = require("@google/genai");
 
-function createTextGenerator(client, getModel = () =>
+function createTextGeneratorWithMetadata(client, getModel = () =>
   process.env.GEMINI_GENERATION_MODEL || process.env.GEMINI_MODEL
 ) {
-  return async function generateText(prompt) {
+  return async function generateTextWithMetadata(prompt) {
     const model = getModel();
     if (!model) {
       const error = new Error("Gemini is not configured");
@@ -19,9 +19,22 @@ function createTextGenerator(client, getModel = () =>
       if (typeof response?.text !== "string" || !response.text.trim()) {
         throw new Error("Gemini returned no text");
       }
-      return response.text;
-    } catch(err) {
-      console.log("Gemini failed:", err);
+      const usage = response.usageMetadata || {};
+      return {
+        text: response.text,
+        usage: {
+          inputTokens: Number.isFinite(usage.promptTokenCount)
+            ? usage.promptTokenCount
+            : null,
+          outputTokens: Number.isFinite(usage.candidatesTokenCount)
+            ? usage.candidatesTokenCount
+            : null,
+          totalTokens: Number.isFinite(usage.totalTokenCount)
+            ? usage.totalTokenCount
+            : null,
+        },
+      };
+    } catch {
       const error = new Error("Gemini request failed");
       error.statusCode = 502;
       throw error;
@@ -29,7 +42,14 @@ function createTextGenerator(client, getModel = () =>
   };
 }
 
-async function generateText(prompt) {
+function createTextGenerator(client, getModel) {
+  const generateTextWithMetadata = createTextGeneratorWithMetadata(client, getModel);
+  return async function generateText(prompt) {
+    return (await generateTextWithMetadata(prompt)).text;
+  };
+}
+
+async function generateTextWithMetadata(prompt) {
   if (!process.env.GEMINI_API_KEY ||
     !(process.env.GEMINI_GENERATION_MODEL || process.env.GEMINI_MODEL)) {
     const error = new Error("Gemini is not configured");
@@ -38,7 +58,16 @@ async function generateText(prompt) {
   }
 
   const client = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  return createTextGenerator(client)(prompt);
+  return createTextGeneratorWithMetadata(client)(prompt);
 }
 
-module.exports = { createTextGenerator, generateText };
+async function generateText(prompt) {
+  return (await generateTextWithMetadata(prompt)).text;
+}
+
+module.exports = {
+  createTextGenerator,
+  createTextGeneratorWithMetadata,
+  generateText,
+  generateTextWithMetadata,
+};

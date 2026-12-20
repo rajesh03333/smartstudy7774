@@ -1,6 +1,9 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createTextGenerator } = require("../services/aiService");
+const {
+  createTextGenerator,
+  createTextGeneratorWithMetadata,
+} = require("../services/aiService");
 const { buildStudyPlanPrompt, generateStudyPlan } = require("../controllers/gpt");
 
 test("Gemini text service sends the prompt to the configured model", async () => {
@@ -16,6 +19,38 @@ test("Gemini text service sends the prompt to the configured model", async () =>
 
   assert.equal(await generateText("original prompt"), '{"ok":true}');
   assert.deepEqual(request, { model: "configured-model", contents: "original prompt" });
+});
+
+test("Gemini generation returns provider token usage without estimating missing values", async () => {
+  const withUsage = createTextGeneratorWithMetadata({
+    models: {
+      generateContent: async () => ({
+        text: "answer",
+        usageMetadata: {
+          promptTokenCount: 12,
+          candidatesTokenCount: 7,
+          totalTokenCount: 19,
+        },
+      }),
+    },
+  }, () => "configured-model");
+  assert.deepEqual(await withUsage("prompt"), {
+    text: "answer",
+    usage: { inputTokens: 12, outputTokens: 7, totalTokens: 19 },
+  });
+
+  const withoutUsage = createTextGeneratorWithMetadata({
+    models: { generateContent: async () => ({ text: "answer" }) },
+  }, () => "configured-model");
+  assert.deepEqual(await withoutUsage("prompt"), {
+    text: "answer",
+    usage: { inputTokens: null, outputTokens: null, totalTokens: null },
+  });
+
+  const generateText = createTextGenerator({
+    models: { generateContent: async () => ({ text: "legacy text" }) },
+  }, () => "configured-model");
+  assert.equal(await generateText("prompt"), "legacy text");
 });
 
 test("Gemini service hides provider errors and rejects empty responses", async () => {

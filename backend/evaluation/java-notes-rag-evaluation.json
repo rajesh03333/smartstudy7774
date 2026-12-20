@@ -1,0 +1,404 @@
+{
+  "cases": [
+    {
+      "id": "java-rag-m40-001",
+      "question": "Summarize Java's origin and applications, its platform and security features, the roles of the JDK/JRE/JVM, and its variable and data-type categories.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "The notes identify Java as a language and platform developed by Sun Microsystems in 1995, with applications including desktop, web, enterprise, mobile, and embedded systems. They describe Java as portable through bytecode and as secured by the absence of explicit pointers and a JVM sandbox. The JVM provides the execution environment, the JRE supplies runtime software, and the JDK includes the JRE and development tools. Variables are local, instance, or static; types are primitive or non-primitive.",
+      "referenceInformation": "Origin, platform applications, security/portability, runtime components, and variable/type categories are covered across the five labeled chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79408", "6b268b7fc80c79be7ec79409", "6b268b7fc80c79be7ec7940a", "6b268b7fc80c79be7ec7940b", "6b268b7fc80c79be7ec7940c"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-002",
+      "question": "How do the notes connect Java's portability, security, and robustness to a program's main entry point, runtime components, variables, data types, operators, and control flow?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Java bytecode supports portability, while the notes attribute security to no explicit pointers and the JVM sandbox and robustness to memory management and garbage collection. A program begins at main(); the JVM executes it, the JRE provides runtime support, and the JDK adds development tools. Variables include local, instance, and static forms; Java has primitive and non-primitive types, and operators and control statements perform computations and direct execution.",
+      "referenceInformation": "Features are in chunk 1, main and runtime introduction in chunk 2, JDK/JRE/JVM and variables in chunk 3, types/encoding in chunk 4, and operators/control flow in chunk 5.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79409", "6b268b7fc80c79be7ec7940a", "6b268b7fc80c79be7ec7940b", "6b268b7fc80c79be7ec7940c", "6b268b7fc80c79be7ec7940d"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-003",
+      "question": "Explain a basic Java program's entry point and source-file rules, the JDK/JRE/JVM relationship, variable and data-type categories, operators, and the main decision and loop constructs.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "The main method is the program entry point and receives command-line arguments; a source file may contain multiple classes and need not match a non-public class name. The JVM executes bytecode, the JRE provides runtime software, and the JDK includes development tools. Variables are local, instance, or static, and data types are primitive or non-primitive. Operators perform operations; decision statements select paths, while for, while, and do-while repeat work.",
+      "referenceInformation": "Program structure and runtime introduction, runtime component definitions, variable/type sections, operators, and control/loop sections.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7940a", "6b268b7fc80c79be7ec7940b", "6b268b7fc80c79be7ec7940c", "6b268b7fc80c79be7ec7940d", "6b268b7fc80c79be7ec7940e"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-004",
+      "question": "Relate Java runtime components and variable/data representation to operators, loops and jumps, then define the core object-oriented concepts used to structure the program.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "The JDK contains development tools and the JRE, while the JVM executes bytecode. Variables may be local, instance, or static; the notes describe primitive and non-primitive types and Unicode encoding. Operators and control-flow statements compute values, branch, repeat, or transfer execution with break and continue. OOP organizes state and behavior into objects and classes and includes inheritance, polymorphism, abstraction, and encapsulation.",
+      "referenceInformation": "Runtime/variables, data types/Unicode, operators, loop/jump statements, and OOP definitions appear in the five labeled chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7940b", "6b268b7fc80c79be7ec7940c", "6b268b7fc80c79be7ec7940d", "6b268b7fc80c79be7ec7940e", "6b268b7fc80c79be7ec7940f"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-005",
+      "question": "How do Java variables, data types, Unicode, operators, and control-flow constructs support object-oriented programs, and how do coupling, cohesion, object relationships, and constructors shape those programs?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Variables hold program state, Java types define the values they can store, and Unicode represents written characters. Operators compute values used by decisions and loops, while break and continue alter loop flow. OOP groups state and behavior into objects and classes; coupling describes dependencies, cohesion describes focus on a well-defined task, association connects objects, aggregation/composition describe containment, and constructors initialize instances.",
+      "referenceInformation": "Variable/type/Unicode/operator content, control flow, OOP definitions, and relationships/constructors are covered by these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7940c", "6b268b7fc80c79be7ec7940d", "6b268b7fc80c79be7ec7940e", "6b268b7fc80c79be7ec7940f", "6b268b7fc80c79be7ec79410"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-006",
+      "question": "How do operators, decisions, loops, and jump statements support Java OOP, and what roles do constructors, constructor overloading, singletons, and private constructors play?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Operators compute values used in conditions and loop updates; break exits a loop or switch and continue skips to the next iteration. OOP uses classes and objects to combine state and behavior. A constructor runs when an instance is created, and constructor overloading provides constructors with different parameter lists. A singleton restricts a class to one shared instance; a private constructor can prevent external instantiation and is one way to implement a singleton.",
+      "referenceInformation": "Operator/control flow, OOP, constructors, singleton, and private-constructor details are in the labeled chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7940d", "6b268b7fc80c79be7ec7940e", "6b268b7fc80c79be7ec7940f", "6b268b7fc80c79be7ec79410", "6b268b7fc80c79be7ec79411"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-007",
+      "question": "Explain how loops and jump statements interact with OOP relationships and constructors, then compare singleton/private-constructor rules with static members and instance initialization.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Loops repeat work, break exits a loop or switch, and continue advances to the next iteration. OOP models objects, classes, inheritance, abstraction, encapsulation, and relationships such as aggregation and composition. Constructors initialize objects and can be overloaded; a private constructor can restrict creation and support a singleton. Static fields and methods belong to the class, static blocks initialize static data before main, and this refers to the current object.",
+      "referenceInformation": "Loop/jump flow, OOP concepts, constructors/relationships, singleton/private constructor, and static/this details are represented.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7940e", "6b268b7fc80c79be7ec7940f", "6b268b7fc80c79be7ec79410", "6b268b7fc80c79be7ec79411", "6b268b7fc80c79be7ec79412"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-008",
+      "question": "Connect OOP relationships and constructors to singleton and static design, inheritance forms, and the difference between method overloading and overriding.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Association relates objects; aggregation and composition model containment. Constructors initialize instances and may be overloaded. A singleton provides one shared instance, while private constructors restrict creation. Static members belong to the class. Inheritance reuses parent behavior and can be single, multilevel, or hierarchical; overloading changes parameter lists, whereas overriding supplies a subclass implementation of a parent method.",
+      "referenceInformation": "OOP relationships/constructors, singleton/private constructors, static members, inheritance forms, and overload/override are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7940f", "6b268b7fc80c79be7ec79410", "6b268b7fc80c79be7ec79411", "6b268b7fc80c79be7ec79412", "6b268b7fc80c79be7ec79413"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-009",
+      "question": "How do constructors and object relationships combine with singleton/static design and inheritance, and how do overloading, overriding, super, and final affect method behavior?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Constructors initialize instances; aggregation and composition represent containment relationships, while a singleton restricts a class to one shared instance. Static members belong to the class. Inheritance creates an IS-A relationship and supports reuse; overloading uses different parameter lists, overriding specializes a parent method, super refers to the immediate parent, and final methods cannot be overridden while final classes cannot be extended.",
+      "referenceInformation": "Constructor/relationship material, singleton/static material, inheritance and polymorphism material, and final/super definitions are present in these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79410", "6b268b7fc80c79be7ec79411", "6b268b7fc80c79be7ec79412", "6b268b7fc80c79be7ec79413", "6b268b7fc80c79be7ec79414"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-010",
+      "question": "Compare singleton/private-constructor and static-member designs with inheritance and polymorphism, including overloading, overriding, final restrictions, and dynamic dispatch.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "A singleton uses a restricted constructor to expose one shared instance; static members belong to the class rather than an instance. Inheritance enables reuse and overriding, while overloading selects methods with different parameter lists. Final variables cannot be reassigned, final methods cannot be overridden, and final classes cannot be extended. Runtime polymorphism resolves overridden calls at runtime, unlike static binding.",
+      "referenceInformation": "Singleton/private constructors, static members, inheritance/overloading, final, and binding/polymorphism are covered by the labels.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79411", "6b268b7fc80c79be7ec79412", "6b268b7fc80c79be7ec79413", "6b268b7fc80c79be7ec79414", "6b268b7fc80c79be7ec79415"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-011",
+      "question": "Explain static members, this/super, and inheritance, distinguish overloading from overriding, and relate final restrictions and runtime polymorphism to abstraction.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Static fields and methods belong to the class; this refers to the current object and super to its immediate parent. Inheritance supports reuse and overriding. Overloading changes parameters, while overriding provides a subclass implementation. Final restricts reassignment, overriding, or extension depending on whether it applies to a variable, method, or class. Runtime polymorphism dispatches overridden methods at runtime; abstraction exposes functionality while hiding implementation.",
+      "referenceInformation": "Static and inheritance concepts, overload/override, super/final, dynamic binding, and abstract classes/interfaces appear in these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79412", "6b268b7fc80c79be7ec79413", "6b268b7fc80c79be7ec79414", "6b268b7fc80c79be7ec79415", "6b268b7fc80c79be7ec79416"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-012",
+      "question": "How do inheritance forms, overloading, overriding, final, and dynamic dispatch relate to abstract classes and interfaces? Compare the two abstraction mechanisms.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Inheritance supports reuse and runtime overriding; overloading is compile-time polymorphism and overriding is runtime polymorphism. Final methods cannot be overridden and final classes cannot be extended. Abstract classes can contain abstract and concrete methods, while interfaces define a contract and support multiple inheritance of type; the notes also compare their fields and implementation rules.",
+      "referenceInformation": "Inheritance and overloading, overriding/final, polymorphism, abstraction, and the abstract-class/interface comparison are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79413", "6b268b7fc80c79be7ec79414", "6b268b7fc80c79be7ec79415", "6b268b7fc80c79be7ec79416", "6b268b7fc80c79be7ec79417"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-013",
+      "question": "Describe how super, final, and runtime polymorphism work with abstract classes and interfaces, then explain how packages and access controls support encapsulated implementations.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Super refers to the immediate parent, final restricts reassignment/overriding/extension, and runtime polymorphism resolves overridden calls at runtime. Abstract classes may mix abstract and concrete methods; interfaces specify abstraction and support multiple inheritance. Packages group related types. Private access is class-only, default is package-level, protected also allows subclass access outside the package, and public is accessible everywhere; encapsulation hides data behind controlled access.",
+      "referenceInformation": "Super/final/polymorphism, abstract/interface concepts, interface comparisons, packages/access modifiers, and encapsulation are in the five labeled chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79414", "6b268b7fc80c79be7ec79415", "6b268b7fc80c79be7ec79416", "6b268b7fc80c79be7ec79417", "6b268b7fc80c79be7ec79418"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-014",
+      "question": "How do final and dynamic dispatch relate to abstraction, interfaces, package visibility, encapsulation, and arrays as Java data structures?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Final limits changes or extension, while dynamic dispatch resolves overridden methods at runtime. Abstract classes and interfaces hide implementation behind abstractions and differ in their method, field, and inheritance rules. Packages organize related classes; access modifiers control visibility, and encapsulation hides data behind methods. Arrays store a fixed-size indexed sequence of values of one type.",
+      "referenceInformation": "Final/polymorphism, abstraction, interface comparisons, package/access/encapsulation, and array behavior are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79415", "6b268b7fc80c79be7ec79416", "6b268b7fc80c79be7ec79417", "6b268b7fc80c79be7ec79418", "6b268b7fc80c79be7ec79419"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-015",
+      "question": "Compare abstract classes and interfaces, explain package/access-based encapsulation, describe fixed-size arrays, and summarize the Object class and cloning contract.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Abstract classes can include concrete and abstract methods and do not support multiple class inheritance; interfaces define contracts and support multiple inheritance of type. Packages group related types, access modifiers control visibility, and encapsulation hides data. Arrays are indexed, fixed-size containers. Object is the root class; cloning makes a copy and the class must implement Cloneable or clone may throw CloneNotSupportedException.",
+      "referenceInformation": "Abstract/interface material, packages/access, encapsulation/arrays, and Object/cloning details are in the selected chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79416", "6b268b7fc80c79be7ec79417", "6b268b7fc80c79be7ec79418", "6b268b7fc80c79be7ec79419", "6b268b7fc80c79be7ec7941a"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-016",
+      "question": "Explain how abstraction, package visibility, encapsulation, arrays, Object cloning, Math/wrapper utilities, and the class-versus-object distinction are presented in the notes.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Abstract classes and interfaces hide implementation behind contracts; packages group related types and access modifiers control visibility, supporting encapsulation. Arrays are fixed-size indexed storage, while Object supplies common behavior and cloning can copy an object when Cloneable is implemented. Math provides numeric utilities, wrapper classes represent primitives as objects and support autoboxing/unboxing, and a class is a blueprint while an object is an instance.",
+      "referenceInformation": "Abstraction/interface and packages, access/encapsulation/arrays, Object/cloning, Math/wrappers, and class/object distinctions are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79417", "6b268b7fc80c79be7ec79418", "6b268b7fc80c79be7ec79419", "6b268b7fc80c79be7ec7941a", "6b268b7fc80c79be7ec7941b"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-017",
+      "question": "Relate access modifiers and encapsulation to arrays and object utilities, then explain class/object differences, overloading versus overriding, and how Java strings are created.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Access modifiers restrict visibility and encapsulation hides data behind controlled methods. Arrays are fixed-size indexed structures; Object is the parent of classes and cloning requires Cloneable. Math and wrapper classes provide numeric operations and primitive/object conversions. A class is a blueprint and an object its instance; overloading changes parameters and overriding specializes an inherited method. Strings can be created as literals or with new, and are immutable.",
+      "referenceInformation": "Access/encapsulation/arrays, Object/cloning, Math/wrappers, class/object and polymorphism, and String creation are addressed by these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79418", "6b268b7fc80c79be7ec79419", "6b268b7fc80c79be7ec7941a", "6b268b7fc80c79be7ec7941b", "6b268b7fc80c79be7ec7941c"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-018",
+      "question": "Describe arrays and Object cloning, primitive wrappers and class/object distinctions, then compare String literals/new String with immutable String and mutable StringBuffer/StringBuilder.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Arrays are fixed-size indexed containers; Object is the root class and cloning requires Cloneable. Wrapper classes convert between primitive and object forms, and a class is a blueprint for object instances. String literals use quotes, while new String creates an object; String is immutable. StringBuffer and StringBuilder are mutable, but StringBuffer is synchronized/thread-safe and StringBuilder is not synchronized and is generally faster in the notes.",
+      "referenceInformation": "Array/Object behavior, cloning/wrappers, class/object descriptions, String creation, and mutable string classes are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79419", "6b268b7fc80c79be7ec7941a", "6b268b7fc80c79be7ec7941b", "6b268b7fc80c79be7ec7941c", "6b268b7fc80c79be7ec7941d"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-019",
+      "question": "How do Object/class concepts, cloning and wrappers relate to String creation and mutability, StringBuffer/StringBuilder safety, string utilities, and exception categories?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Object is the root class, cloning requires Cloneable, and wrapper types bridge primitives and objects. Strings may be literals or created with new and are immutable. StringBuffer is synchronized and thread-safe, whereas StringBuilder is not synchronized and is generally faster; toString returns an object's string representation and StringTokenizer splits text into tokens. The notes classify exceptions as checked, unchecked, and Error.",
+      "referenceInformation": "Object/wrapper/class concepts, string forms, buffer/builder differences, string utilities, and exception overview are supported across these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7941a", "6b268b7fc80c79be7ec7941b", "6b268b7fc80c79be7ec7941c", "6b268b7fc80c79be7ec7941d", "6b268b7fc80c79be7ec7941e"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-020",
+      "question": "Compare Java classes and objects and method overloading/overriding, explain immutable and mutable string classes, and summarize checked/unchecked exceptions and multi-catch.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "A class is a blueprint and an object an instance. Overloading uses different parameter lists, while overriding provides a subclass implementation. String is immutable; StringBuffer and StringBuilder are mutable, with StringBuffer synchronized and StringBuilder unsynchronized. Checked exceptions are checked at compile time, unchecked exceptions derive from RuntimeException, and Error is irrecoverable in the notes. Try/catch and multi-catch handle different exception cases.",
+      "referenceInformation": "Class/object and polymorphism comparisons, String/buffer/builder properties, and exception/multi-catch definitions are in these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7941b", "6b268b7fc80c79be7ec7941c", "6b268b7fc80c79be7ec7941d", "6b268b7fc80c79be7ec7941e", "6b268b7fc80c79be7ec7941f"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-021",
+      "question": "Compare String, StringBuffer, and StringBuilder, including utilities such as toString and StringTokenizer, then explain exception types, try/catch, finally, throw, and throws.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "String is immutable; StringBuffer and StringBuilder are mutable, with StringBuffer synchronized/thread-safe and StringBuilder unsynchronized. toString provides a string representation and StringTokenizer splits strings into tokens. Checked exceptions are checked at compile time, unchecked exceptions derive from RuntimeException, and Error is a separate irrecoverable category. try/catch handles exceptions, finally is used for cleanup, throw explicitly raises an exception, and throws declares possible exceptions.",
+      "referenceInformation": "String and mutable-string behavior, string utilities and exception overview, exception categories, handling/finally, and throw/throws are represented.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7941c", "6b268b7fc80c79be7ec7941d", "6b268b7fc80c79be7ec7941e", "6b268b7fc80c79be7ec7941f", "6b268b7fc80c79be7ec79420"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-022",
+      "question": "How do Java's text classes and utilities relate to exception handling, from exception categories and catch blocks through finally, throw/throws, custom exceptions, and the introduction to multithreading?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "String is immutable, while StringBuffer and StringBuilder are mutable with different synchronization properties; toString and StringTokenizer support text representation and tokenization. The notes distinguish checked, unchecked, and Error categories, use try/catch and finally for handling and cleanup, distinguish throw from throws, and describe custom exceptions for application-specific errors. Multithreading executes multiple threads concurrently.",
+      "referenceInformation": "Text classes/utilities, exception overview and handling, throw/throws, custom exceptions, and multithreading are included.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7941d", "6b268b7fc80c79be7ec7941e", "6b268b7fc80c79be7ec7941f", "6b268b7fc80c79be7ec79420", "6b268b7fc80c79be7ec79421"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-023",
+      "question": "Explain checked, unchecked, and error categories; try/catch, nested try, finally, throw/throws, and custom exceptions; then contrast process- and thread-based multitasking.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Checked exceptions are checked at compile time, unchecked exceptions derive from RuntimeException, and Error is described as irrecoverable. try/catch handles failures, nested try handles nested failure scopes, finally supports cleanup, throw raises an exception, throws declares it, and custom exceptions express application-specific cases. Processes have separate memory and higher communication cost; threads share an address space and are lightweight.",
+      "referenceInformation": "Exception categories/try-catch, nested/finally/throw/throws, custom exceptions, and process/thread multitasking details appear in these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7941e", "6b268b7fc80c79be7ec7941f", "6b268b7fc80c79be7ec79420", "6b268b7fc80c79be7ec79421", "6b268b7fc80c79be7ec79422"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-024",
+      "question": "Relate nested exception handling, cleanup, propagation, and custom exceptions to process-versus-thread multitasking, thread states, and ways to create a Java thread.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Nested try blocks handle failures at different scopes; finally is intended for cleanup, throws declares possible exceptions, and custom exceptions represent application-specific errors. Processes use separate memory and cost more to communicate than threads, which share memory. Java thread states include new, active/runnable or running, blocked/waiting, timed waiting, and terminated. Threads can be created by extending Thread or implementing Runnable.",
+      "referenceInformation": "Nested exception handling and cleanup, custom exceptions, multitasking, lifecycle, and Thread/Runnable creation are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7941f", "6b268b7fc80c79be7ec79420", "6b268b7fc80c79be7ec79421", "6b268b7fc80c79be7ec79422", "6b268b7fc80c79be7ec79423"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-025",
+      "question": "How do finally, throw/throws, and custom exceptions support error handling, and how do Java multitasking, thread lifecycle, and Thread methods coordinate concurrent work?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "finally is intended for cleanup, throw raises an exception, throws declares possible exceptions, and custom exceptions represent application-specific failures. Multithreading runs multiple lightweight threads that share an address space, unlike separate processes. Threads progress through lifecycle states, can be created with Thread or Runnable, and Thread methods include start, run, sleep, join, priority, naming, and interruption operations.",
+      "referenceInformation": "Exception cleanup/declaration/customization and thread/multitasking/lifecycle/API content are in the five relevant chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79420", "6b268b7fc80c79be7ec79421", "6b268b7fc80c79be7ec79422", "6b268b7fc80c79be7ec79423", "6b268b7fc80c79be7ec79424"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-026",
+      "question": "Explain custom exceptions and process/thread multitasking, then describe thread states, Thread versus Runnable creation, start behavior, and scheduler selection.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Custom exceptions let an application define specific failure types. Processes have separate address spaces and higher communication cost; threads share memory and are lightweight. Threads move through states such as new, runnable/running, waiting or blocked, and terminated. A thread can be created by extending Thread or implementing Runnable; start creates a new call stack and the JVM invokes run. The scheduler chooses among runnable threads, with priority and arrival-time rules described in the notes.",
+      "referenceInformation": "Custom exceptions, multitasking, lifecycle, creation/start methods, and scheduler rules are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79421", "6b268b7fc80c79be7ec79422", "6b268b7fc80c79be7ec79423", "6b268b7fc80c79be7ec79424", "6b268b7fc80c79be7ec79425"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-027",
+      "question": "Compare process and thread multitasking, trace thread lifecycle and creation, and explain Thread/Runnable methods, scheduler choices, and time-sliced scheduling.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Processes have separate memory and higher communication cost; threads share memory and are lightweight. A thread moves from new through runnable/running and waiting/blocked states to termination. Threads can be made with Thread or Runnable; start creates a new execution stack and invokes run. Thread methods support sleeping, joining, naming, priority, and interruption. The scheduler selects runnable threads using rules such as priority and arrival order; time slicing lets other threads get CPU time.",
+      "referenceInformation": "Process/thread distinctions, lifecycle, Thread methods, Runnable/start, and scheduling algorithms are in these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79422", "6b268b7fc80c79be7ec79423", "6b268b7fc80c79be7ec79424", "6b268b7fc80c79be7ec79425", "6b268b7fc80c79be7ec79426"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-028",
+      "question": "Map thread lifecycle and Thread/Runnable creation to start/run, then explain scheduler methods, sleep, repeated-start errors, join, and naming.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "A new thread becomes runnable when start is called; the JVM invokes run on the new thread, while calling run directly uses the current call stack. Thread can be extended or Runnable implemented. The scheduler chooses runnable threads, and sleep pauses the current thread. A Thread cannot be started a second time; doing so throws IllegalThreadStateException. join waits for another thread to finish, and thread names can be read or changed.",
+      "referenceInformation": "Lifecycle and creation, Thread/Runnable APIs, scheduler, sleep/scheduling, and start/run/join/naming behavior are in these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79423", "6b268b7fc80c79be7ec79424", "6b268b7fc80c79be7ec79425", "6b268b7fc80c79be7ec79426", "6b268b7fc80c79be7ec79427"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-029",
+      "question": "Which Java thread methods control sleeping, joining, naming, priority, and interruption, and how do start/run and scheduler rules affect execution?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "start creates a new thread and causes the JVM to invoke run; direct run executes on the current call stack. sleep temporarily pauses the current thread, join waits for another thread, and Thread APIs can change names, inspect currentThread, set priorities, and interrupt. The scheduler selects runnable threads, with priority, arrival time, FCFS, and time-slicing described in the notes. Priority influences scheduling but is not guaranteed by the JVM specification.",
+      "referenceInformation": "Thread APIs/creation, Runnable and scheduler, time-slicing/sleep, run-start/join/naming, and priority/currentThread are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79424", "6b268b7fc80c79be7ec79425", "6b268b7fc80c79be7ec79426", "6b268b7fc80c79be7ec79427", "6b268b7fc80c79be7ec79428"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-030",
+      "question": "Explain how Runnable/start and scheduling interact with sleep, join, thread naming and priority, daemon-thread lifetime, and the purpose of thread pools.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Runnable defines run, and start begins a new thread that the scheduler may run. sleep pauses a thread and join waits for another thread. Names and priorities can be set or inspected, though priority-based scheduling is not guaranteed. Daemon threads provide background services and the JVM may terminate them when no user threads remain. Thread pools reuse worker threads for tasks; the notes describe fixed, cached, and single-thread executors.",
+      "referenceInformation": "Runnable/start/scheduler, time-slicing/sleep, join/naming, priority/daemon, and thread-pool APIs are in the selected chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79425", "6b268b7fc80c79be7ec79426", "6b268b7fc80c79be7ec79427", "6b268b7fc80c79be7ec79428", "6b268b7fc80c79be7ec79429"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-031",
+      "question": "How do scheduler algorithms, sleep/join, priority, daemon status, thread pools, and thread groups affect concurrent task execution and management?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "The notes describe FCFS, priority scheduling, and time slicing; sleep pauses a thread and join waits for completion. Priorities range from 1 to 10 but do not guarantee scheduler behavior. Daemon threads serve user threads and end when the JVM no longer needs them. Pools reuse workers, while ThreadGroup groups threads and offers operations on the group.",
+      "referenceInformation": "Scheduling/time slicing, sleep/join, priorities, daemon/pool, and thread-group management are in these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79426", "6b268b7fc80c79be7ec79427", "6b268b7fc80c79be7ec79428", "6b268b7fc80c79be7ec79429", "6b268b7fc80c79be7ec7942a"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-032",
+      "question": "Describe sleep, run versus start, join, naming and priorities, then relate daemon threads, pools, groups, shutdown hooks, and cleanup to JVM termination.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "sleep pauses the current thread, direct run uses the current call stack, start creates a new thread, and join waits for completion. Thread names and priorities can be managed, though priority does not guarantee scheduling. Daemon threads support user threads and can end when user threads end; pools reuse workers and groups organize threads. Shutdown hooks run cleanup code during JVM shutdown, while garbage collection reclaims unused objects.",
+      "referenceInformation": "Thread control methods, priority/daemon/pools, groups and shutdown hooks, and garbage collection are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79427", "6b268b7fc80c79be7ec79428", "6b268b7fc80c79be7ec79429", "6b268b7fc80c79be7ec7942a", "6b268b7fc80c79be7ec7942b"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-033",
+      "question": "How do thread naming, priorities, daemon status, pools, and groups manage work, and how do shutdown hooks, garbage collection, finalize, and Runtime APIs relate to JVM lifecycle?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Thread APIs expose names, current-thread information, and priorities; daemon threads provide background services, pools reuse workers, and groups collect related threads. Shutdown hooks run when the JVM shuts down. Garbage collection reclaims unreferenced objects; the notes describe finalize as a pre-collection cleanup hook and gc as a request to the collector. Runtime exposes process execution, memory information, processor count, and exit operations.",
+      "referenceInformation": "Priority/thread APIs, daemon/pool, groups/hooks/GC, finalize/gc, and Runtime methods are in these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79428", "6b268b7fc80c79be7ec79429", "6b268b7fc80c79be7ec7942a", "6b268b7fc80c79be7ec7942b", "6b268b7fc80c79be7ec7942c"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-034",
+      "question": "Explain daemon and pooled threads, thread groups and shutdown hooks, garbage collection and Runtime services, then describe how collections and ArrayList support flexible storage.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Daemon threads provide background services and pools reuse workers; ThreadGroup organizes threads. Shutdown hooks run during JVM termination. Garbage collection reclaims unused objects, and Runtime exposes JVM/process utilities and memory information. The Collections framework stores and manipulates groups of objects through interfaces, implementations, and algorithms; ArrayList uses a resizable array and does not have the fixed-size limit of a traditional array.",
+      "referenceInformation": "Daemon/pool details, groups/hooks, GC/Runtime, Collection framework, and ArrayList are covered by the five chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79429", "6b268b7fc80c79be7ec7942a", "6b268b7fc80c79be7ec7942b", "6b268b7fc80c79be7ec7942c", "6b268b7fc80c79be7ec7942d"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-035",
+      "question": "Compare thread-pool reuse and grouping with shutdown cleanup and garbage collection, then explain the Collections framework and ArrayList versus LinkedList trade-offs.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Thread pools reuse workers and ThreadGroup groups threads. Shutdown hooks perform work at JVM termination; garbage collection reclaims unreferenced objects, and Runtime provides JVM utilities. The Collections framework combines interfaces, implementations, and algorithms. ArrayList uses a resizable contiguous array and supports indexed access; LinkedList uses linked nodes, supports List and Deque, and avoids shifting elements for mutations, at the cost of non-contiguous storage.",
+      "referenceInformation": "Thread pool/group and shutdown/GC/Runtime details, collection architecture, ArrayList/LinkedList definitions, and their comparison are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7942a", "6b268b7fc80c79be7ec7942b", "6b268b7fc80c79be7ec7942c", "6b268b7fc80c79be7ec7942d", "6b268b7fc80c79be7ec7942e"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-036",
+      "question": "How do shutdown hooks, garbage collection, and Runtime methods support JVM cleanup, and how do the Collections framework, ArrayList, LinkedList, List, and HashSet differ?",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Shutdown hooks register cleanup threads for JVM termination; garbage collection reclaims unreferenced objects, and Runtime exposes memory and process methods. The Collections framework provides interfaces, implementations, and algorithms. ArrayList is a resizable array suited to access, while LinkedList is doubly linked and supports List/Deque operations. List is ordered and may contain duplicates; HashSet stores unique elements using hashing and does not maintain insertion order.",
+      "referenceInformation": "Shutdown/GC/Runtime, collection framework, ArrayList/LinkedList, List and HashSet definitions are present in the five chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7942b", "6b268b7fc80c79be7ec7942c", "6b268b7fc80c79be7ec7942d", "6b268b7fc80c79be7ec7942e", "6b268b7fc80c79be7ec7942f"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-037",
+      "question": "Explain Runtime and collection-framework roles, compare ArrayList and LinkedList, distinguish HashSet and LinkedHashSet, and summarize TreeMap and TreeSet ordering.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "Runtime provides process, memory, and JVM utility methods. The Collections framework offers interfaces, implementations, and algorithms. ArrayList uses a resizable array and is suited to indexed access; LinkedList uses doubly linked nodes and supports List/Deque. HashSet stores unique elements without insertion order, while LinkedHashSet retains insertion order. TreeMap orders keys and TreeSet stores unique elements in ascending order.",
+      "referenceInformation": "Runtime and collection framework, list implementations, set implementations, and sorted map/set details are in these chunks.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7942c", "6b268b7fc80c79be7ec7942d", "6b268b7fc80c79be7ec7942e", "6b268b7fc80c79be7ec7942f", "6b268b7fc80c79be7ec79430"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-038",
+      "question": "Compare Collection/List implementations and set/map structures, including ArrayList, LinkedList, HashSet, LinkedHashSet, TreeMap, TreeSet, and the Queue interface.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "The Collections framework provides interfaces, classes, and algorithms. ArrayList uses a resizable array; LinkedList uses a doubly linked list and implements List and Deque. HashSet stores unique elements without insertion order; LinkedHashSet preserves insertion order; TreeMap orders entries by key and TreeSet stores unique elements in ascending order. Queue is FIFO, with insertion at the tail and removal at the head.",
+      "referenceInformation": "Collections/List and list implementations, HashSet, LinkedHashSet and sorted structures, and Queue are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec7942d", "6b268b7fc80c79be7ec7942e", "6b268b7fc80c79be7ec7942f", "6b268b7fc80c79be7ec79430", "6b268b7fc80c79be7ec79431"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-039",
+      "question": "Compare ordered and unique collection types with Queue, PriorityQueue, and Deque, then explain Hashtable, Map, HashMap, null handling, synchronization, and ordering.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "LinkedHashSet preserves insertion order and TreeSet stores unique values in ascending order; TreeMap orders key-value pairs by key. Queue is FIFO, PriorityQueue processes by priority, and Deque supports insertion/removal at both ends. Hashtable is synchronized and disallows null keys/values. Map stores unique keys; HashMap is unsynchronized, allows one null key and multiple null values, and does not guarantee order.",
+      "referenceInformation": "Set/map ordering, queue/priority/deque semantics, Hashtable, Map/HashMap, and HashMap-versus-Hashtable comparison are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79430", "6b268b7fc80c79be7ec79431", "6b268b7fc80c79be7ec79432", "6b268b7fc80c79be7ec79433", "6b268b7fc80c79be7ec79434"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    },
+    {
+      "id": "java-rag-m40-040",
+      "question": "Summarize LinkedHashMap ordering and collection sorting, compare Comparable and Comparator and Vector/Stack, then describe JDBC APIs, driver types, and the five connection steps.",
+      "userId": "6b2506fa1b69a8a98ae1f11b",
+      "documentIds": ["6b268b76c80c79be7ec79403"],
+      "expectedAnswer": "LinkedHashMap preserves insertion order, and the Collections utility class provides static collection algorithms. Comparable defines natural ordering with compareTo, while Comparator supplies external ordering with compare. Vector is a resizable, synchronized List; Stack is LIFO with push/pop. JDBC uses APIs such as DriverManager, Connection, Statement, and ResultSet; the notes list bridge, native, network protocol, and thin drivers. The five steps are register the driver, get a connection, create a Statement, execute a query, and close the connection.",
+      "referenceInformation": "LinkedHashMap/Collections/Comparator, Vector/Stack, JDBC interfaces and drivers, driver characteristics, and the five-step JDBC sequence are covered.",
+      "relevantChunkIds": ["6b268b7fc80c79be7ec79435", "6b268b7fc80c79be7ec79436", "6b268b7fc80c79be7ec79437", "6b268b7fc80c79be7ec79438", "6b268b7fc80c79be7ec79439"],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts."
+    }
+  ]
+}

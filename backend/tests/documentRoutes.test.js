@@ -12,6 +12,12 @@ const userA = new mongoose.Types.ObjectId();
 const userB = new mongoose.Types.ObjectId();
 const savedDocuments = [];
 const Document = require("../models/Document");
+const Quiz = require("../models/Quiz");
+const QuizAttempt = require("../models/QuizAttempt");
+
+Quiz.find = () => ({ select: async () => [] });
+Quiz.deleteMany = async () => ({ deletedCount: 0 });
+QuizAttempt.deleteMany = async () => ({ deletedCount: 0 });
 
 Document.find = (query) => ({
   select() {

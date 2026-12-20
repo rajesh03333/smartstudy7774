@@ -11,6 +11,8 @@ const { extractText } = require("../services/documentExtraction");
 const { processDocument, deleteDocumentChunks } = require("../services/documentIngestion");
 const { chunkDocument } = require("../services/documentChunking");
 const { generateText } = require("../services/aiService");
+const Quiz = require("../models/Quiz");
+const QuizAttempt = require("../models/QuizAttempt");
 
 const router = express.Router();
 router.use(authMiddleware);
@@ -396,6 +398,15 @@ router.delete("/:id", async (req, res) => {
     if (!document) return res.status(404).json({ error: "Document not found" });
 
     await deleteDocumentChunks(document.userId, document._id);
+    const quizzes = await Quiz.find({
+      userId: document.userId,
+      documentId: document._id,
+    }).select("_id");
+    const quizIds = quizzes.map((quiz) => quiz._id);
+    if (quizIds.length) {
+      await QuizAttempt.deleteMany({ userId: document.userId, quizId: { $in: quizIds } });
+      await Quiz.deleteMany({ userId: document.userId, documentId: document._id });
+    }
 
     let temporaryPath = "";
     try {

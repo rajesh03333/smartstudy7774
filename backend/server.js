@@ -15,6 +15,7 @@ const sessionRoutes=require('./routes/sessionRoutes');
 const taskRoutes=require('./routes/taskRoutes');
 const documentRoutes=require('./routes/documentRoutes');
 const ragRoutes=require('./routes/ragRoutes');
+const quizRoutes=require('./routes/quizRoutes');
 
 
 const port = process.env.PORT || 5000;
@@ -30,6 +31,7 @@ app.use('/api/sessions', sessionRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/documents', documentRoutes);
 app.use('/api/rag', ragRoutes);
+app.use('/api/quizzes', quizRoutes);
 app.get('/api/validate-token', authMiddleware, (req, res) => {
   res.status(200).json({ success: true });
 });
