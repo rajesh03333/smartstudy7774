@@ -4,38 +4,36 @@
 
 Students often struggle with managing study schedules efficiently. Poor time allocation, lack of prioritization, inconsistent planning, and unresolved doubts reduce productivity and increase academic stress.
 
-There is a need for an intelligent system that not only generates optimized study schedules but also assists students in clarifying academic doubts instantly.
+There is a need for an intelligent system that not only generates optimized study schedules but also helps students understand academic concepts through AI-powered assistance.
 
 ---
 
 ## About the Project
 
-Smart Study Planner is an AI-powered web application that automatically generates personalized study schedules and provides AI-based doubt clarification.
+Smart Study Planner is an AI-powered web application that generates personalized study schedules and provides intelligent academic assistance through a Retrieval-Augmented Generation (RAG) pipeline.
 
-Users can enter subjects, topics, deadlines, difficulty levels, and available daily study hours. The integrated AI system analyzes these inputs and generates a structured, optimized study plan.
+Students can create schedules manually or use AI to generate personalized study plans. The platform also allows users to upload study materials, retrieve relevant information, clarify doubts, generate summaries, and revise concepts using AI.
 
-Additionally, the platform includes an AI-powered doubt assistant that helps students clarify concepts, solve problems, and understand topics in real time.
-
-The goal of this project is to combine productivity planning and intelligent academic assistance into a single smart learning platform.
+The goal is to combine study planning, progress tracking, and intelligent document-based learning into a single platform.
 
 ---
 
 ## How It Solves the Problem
 
-1. AI-Based Schedule Generation  
-   Automatically distributes subjects across available days.
+1. **AI-Based Schedule Generation**  
+   Generates personalized study schedules based on user inputs and available study time.
 
-2. Smart Time Allocation  
-   Allocates more study time to difficult or high-weightage topics.
+2. **Smart Time Allocation**  
+   Helps organize subjects and study sessions into a structured timetable.
 
-3. AI Doubt Clarification  
-   Provides instant explanations and academic assistance.
+3. **AI-Powered Doubt Clarification**  
+   Uses uploaded study materials to provide context-aware answers to academic questions.
 
-4. Reduced Manual Planning  
-   Eliminates the need for students to manually create complex timetables.
+4. **Automated Revision Assistance**  
+   Generates summaries, important points, and quizzes from uploaded notes.
 
-5. Improved Productivity  
-   Encourages structured and consistent study habits.
+5. **Improved Productivity**  
+   Tracks study progress and encourages consistent learning habits.
 
 ---
 
@@ -48,7 +46,8 @@ The goal of this project is to combine productivity planning and intelligent aca
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge)
 ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![AI Integrated](https://img.shields.io/badge/AI-Integrated-blueviolet?style=for-the-badge)
+![Gemini API](https://img.shields.io/badge/Gemini_API-4285F4?style=for-the-badge&logo=google&logoColor=white)
+![RAG](https://img.shields.io/badge/RAG-Integrated-blueviolet?style=for-the-badge)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-0F172A?style=for-the-badge&logo=tailwind-css&logoColor=38BDF8)
 
 ---
@@ -56,65 +55,86 @@ The goal of this project is to combine productivity planning and intelligent aca
 ## Core Features
 
 - AI-generated personalized study schedules
-- AI-powered doubt clarification assistant
-- Subject and topic management
-- Deadline-based priority system
-- Difficulty-based time allocation
-- Study progress tracking
-- Task completion marking
-- Clean and responsive dashboard
+- Manual schedule creation and management
+- Subject and topic organization
+- Difficulty-based study planning
+- Study session timer and completion tracking
+- Daily study progress monitoring
+- Interactive progress dashboard
+- Upload and process study documents
+- Context-aware question answering using RAG
+- AI-generated summaries and important points
+- Quiz generation for revision
 - Persistent database storage
 
 ---
 
 ## AI Integration
 
-The AI module performs two major tasks:
+The backend integrates Google's Gemini API using the `@google/genai` SDK to support AI-powered scheduling and document-based academic assistance.
 
-The backend uses Google's `@google/genai` SDK. Configure `GEMINI_API_KEY` and
-`GEMINI_MODEL` in `backend/.env` using `backend/.env.example` as a template.
-The key must remain server-side and must not be added to frontend environment
-files.
-
-Authenticated schedule endpoints are available under `/api/schedules`:
-
-- `GET /api/schedules` lists the signed-in student's schedules.
-- `GET /api/schedules/:id` loads one owned schedule.
-- `POST /api/schedules` creates a validated manual schedule.
-- `POST /api/schedules/generate` generates and saves one validated AI schedule.
+Configure `GEMINI_API_KEY` and `GEMINI_MODEL` in `backend/.env` using `backend/.env.example` as a template. The API key must remain server-side and must not be exposed in frontend environment files.
 
 ### 1. Intelligent Schedule Generation
-Analyzes:
-- Available study hours
-- Deadline proximity
-- Subject difficulty
-- Balanced daily workload
 
-Generates a conflict-free and optimized study plan.
+- Analyzes user-provided study planning inputs.
+- Generates structured study schedules.
+- Organizes subjects and study sessions.
+- Supports AI-generated and manual scheduling workflows.
 
-### 2. Doubt Clarification Assistant
-- Provides concept explanations
-- Solves academic questions
-- Offers step-by-step problem guidance
-- Supports continuous learning
+### 2. Retrieval-Augmented Generation (RAG)
+
+Implemented a RAG pipeline to provide answers grounded in users' uploaded study materials.
+
+**RAG Workflow:**
+
+1. Document Upload and Text Extraction
+2. Text Chunking with Overlap
+3. Embedding Generation
+4. Vector Storage and Indexing using MongoDB Atlas Vector Search
+5. Semantic Similarity-Based Retrieval
+6. Context-Aware Answer Generation using Gemini
+
+**RAG Capabilities:**
+
+- Context-aware question answering from uploaded notes
+- Retrieval of relevant document chunks
+- AI-generated summaries and important points
+- Quiz generation for revision
+- Grounded responses using retrieved document context
+
+### RAG Evaluation
+
+Evaluated retrieval performance using a dataset of 40 questions.
+
+| Metric | Result |
+|---|---:|
+| Evaluation Questions | 40 |
+| Precision@5 | 86.86% |
+| Average Retrieval Latency | 218 ms |
+
+The evaluation measures retrieval relevance and performance using Precision@K, retrieval latency, similarity scores, and token usage.
 
 ---
 
 ## Key Highlights
 
-- Dual AI integration (Scheduling + Doubt Assistance)
-- Reduces manual planning effort
-- Enhances academic productivity
-- Combines time management with smart learning
-- Scalable architecture for future AI enhancements
+- Full-stack AI-powered study planning application
+- Integrated Gemini API for AI-powered functionality
+- Implemented an end-to-end RAG pipeline
+- MongoDB Atlas Vector Search for semantic retrieval
+- Achieved 86.86% Precision@5 across 40 evaluation questions
+- Average retrieval latency of approximately 218 ms
+- Combines study planning, progress tracking, and AI-assisted revision
 
 ---
 
 ## Future Improvements
 
-- Performance analytics dashboard
+- Advanced performance analytics dashboard
 - AI-based performance prediction
-- Reminder notifications
-- Exam countdown timer
+- Automated study reminders and notifications
+- Adaptive study schedule recommendations
+- Enhanced retrieval and response evaluation
+- Personalized learning recommendations
 - Mobile application version
-- Personalized adaptive learning model
