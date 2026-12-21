@@ -113,6 +113,39 @@ test("evaluation report keeps manual ratings separate and excludes failed cases"
   assert.equal(report.comparison.averageRetrievalLatencyMs.top6MinusTop5, 2);
 });
 
+test("generation failures retain successful retrieval metrics", () => {
+  const report = buildEvaluationReport(
+    [{ id: "one" }],
+    {
+      5: [{
+        precisionAtK: 0.8,
+        retrievalLatencyMs: 100,
+        generationLatencyMs: null,
+        endToEndLatencyMs: 300,
+        averageSimilarityScore: 0.9,
+        inputTokens: null,
+        outputTokens: null,
+        totalTokens: null,
+        generationError: {
+          error: "request_failed_429",
+          stage: "generation",
+        },
+        manualReview: { correctness: null, faithfulness: null },
+      }],
+      6: [{ error: "request_failed_503" }],
+    }
+  );
+
+  assert.equal(report.topK[5].successfulQuestions, 0);
+  assert.equal(report.topK[5].failedQuestions, 1);
+  assert.equal(report.topK[5].retrievalSuccessfulQuestions, 1);
+  assert.equal(report.topK[5].retrievalFailedQuestions, 0);
+  assert.equal(report.topK[5].generationFailedQuestions, 1);
+  assert.equal(report.topK[5].averagePrecisionAtK, 0.8);
+  assert.equal(report.topK[5].averageRetrievalLatencyMs, 100);
+  assert.equal(report.topK[5].averageGenerationLatencyMs, null);
+});
+
 test("shared RAG prompt retains the note-grounded response instructions", () => {
   const prompt = buildRagPrompt(
     [{ documentId: "doc-1", chunkIndex: 2, text: "Grounded excerpt" }],

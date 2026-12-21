@@ -8,6 +8,13 @@ import { Route, Routes } from "react-router-dom";
 import CustomPlan from "./components/CustomPlan";
 import Schedules from "./components/Schedules";
 import Documents from "./components/Documents";
+import AppShell from "./components/AppShell";
+
+const ProtectedPage = ({ children }) => (
+  <ProtectedRoute>
+    <AppShell>{children}</AppShell>
+  </ProtectedRoute>
+);
 
 function App() {
   return (
@@ -16,49 +23,49 @@ function App() {
       <Route
         path="/PlanModeSelection"
         element={
-          <ProtectedRoute>
+          <ProtectedPage>
             <PlanModeSelection />
-          </ProtectedRoute>
+          </ProtectedPage>
         }
       />
       <Route
         path="/dashboard/:scheduleId?"
         element={
-          <ProtectedRoute>
+          <ProtectedPage>
             <Dashboard/>
-          </ProtectedRoute>
+          </ProtectedPage>
         }
       />
       <Route
         path="/schedules"
         element={
-          <ProtectedRoute>
+          <ProtectedPage>
             <Schedules />
-          </ProtectedRoute>
+          </ProtectedPage>
         }
       />
       <Route
         path="/ai-plan"
         element={
-          <ProtectedRoute>
+          <ProtectedPage>
             <AIPlan />
-          </ProtectedRoute>
+          </ProtectedPage>
         }
       />
       <Route 
       path="/custom-plan"
       element={
-        <ProtectedRoute>
+        <ProtectedPage>
           <CustomPlan/>
-        </ProtectedRoute>
+        </ProtectedPage>
       }
       />
       <Route
       path="/documents"
       element={
-        <ProtectedRoute>
+        <ProtectedPage>
           <Documents />
-        </ProtectedRoute>
+        </ProtectedPage>
       }
       />
     </Routes>

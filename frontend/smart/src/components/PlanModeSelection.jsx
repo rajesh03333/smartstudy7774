@@ -1,6 +1,5 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import bgImage from './bg.jpg';
+import { FiBookOpen, FiCalendar, FiEdit3, FiZap } from 'react-icons/fi';
 
 const PlanModeSelection = () => {
   const navigate = useNavigate();
@@ -11,43 +10,47 @@ const PlanModeSelection = () => {
   };
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center bg-cover bg-center"
-      style={{ backgroundImage: `url(${bgImage})` }}
-    >
-      <div className="bg-white/10 backdrop-blur-lg p-10 rounded-xl shadow-xl text-center space-y-8 max-w-md border border-white/20">
-        <h1 className="text-3xl font-bold text-white">Create Your Study Plan</h1>
-        <p className="text-gray-300">Choose how you'd like to generate your study plan</p>
-
-        <div className="space-y-4">
+    <main className="app-page">
+      <div className="mx-auto max-w-4xl">
+        <header className="mb-8">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">Study planner</p>
+          <h1 className="page-heading">How would you like to plan?</h1>
+          <p className="page-description">Start with a schedule that fits your goals and study routine.</p>
+        </header>
+        <div className="grid gap-4 md:grid-cols-2">
           <button
             onClick={() => handleSelection('custom')}
-            className="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-300"
+            className="surface-card flex min-h-40 flex-col items-start p-6 text-left transition hover:border-indigo-300 hover:shadow-md"
           >
-            📋 Create Plan Manually
+            <span className="mb-4 grid h-10 w-10 place-items-center rounded-lg bg-indigo-50 text-indigo-700"><FiEdit3 aria-hidden="true" /></span>
+            <span className="font-semibold text-slate-900">Create manually</span>
+            <span className="mt-1 text-sm font-normal text-slate-500">Choose your subjects, dates, and study tasks.</span>
           </button>
-
           <button
             onClick={() => handleSelection('ai')}
-            className="w-full bg-purple-600 text-white font-semibold py-3 rounded-lg hover:bg-purple-700 transition duration-300"
+            className="surface-card flex min-h-40 flex-col items-start p-6 text-left transition hover:border-indigo-300 hover:shadow-md"
           >
-            🤖 Generate Plan with AI
+            <span className="mb-4 grid h-10 w-10 place-items-center rounded-lg bg-indigo-50 text-indigo-700"><FiZap aria-hidden="true" /></span>
+            <span className="font-semibold text-slate-900">Generate with AI</span>
+            <span className="mt-1 text-sm font-normal text-slate-500">Set your timeframe and let AI organize the plan.</span>
           </button>
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <button
             onClick={() => navigate('/schedules')}
-            className="w-full border border-white/50 text-white font-semibold py-3 rounded-lg hover:bg-white/10 transition duration-300"
+            className="ui-button ui-button-secondary min-h-12 justify-start px-4"
           >
-            View Saved Schedules
+            <FiCalendar aria-hidden="true" /> View saved schedules
           </button>
           <button
             onClick={() => navigate('/documents')}
-            className="w-full border border-white/50 text-white font-semibold py-3 rounded-lg hover:bg-white/10 transition duration-300"
+            className="ui-button ui-button-secondary min-h-12 justify-start px-4"
           >
-            Notes & Documents
+            <FiBookOpen aria-hidden="true" /> Open Notes & Learning
           </button>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

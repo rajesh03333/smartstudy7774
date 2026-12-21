@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import axios from "axios";
-import PlanModeSelection from "./PlanModeSelection";
 import { useNavigate } from "react-router-dom";
-import bgImage from "./bg.jpg"; // Assuming bg.jpg is in the same folder
+import { FiBookOpen, FiCheckCircle, FiClock } from "react-icons/fi";
 
 const AuthForm = () => {
   const [isSignup, setIsSignup] = useState(false);
@@ -65,71 +64,77 @@ const AuthForm = () => {
   };
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center bg-cover bg-center"
-      style={{ backgroundImage: `url(${bgImage})` }}
-    >
-      <div className="p-8 rounded-xl shadow-lg w-full max-w-md bg-white/5 border border-white/20 backdrop-blur-lg">
-        <h2 className="text-2xl font-bold text-center mb-6 text-white">
-          {isSignup ? "Sign Up" : "Log In"} to SmartStudy
-        </h2>
+    <main className="auth-page">
+      <aside className="auth-aside">
+        <div className="auth-aside-brand"><FiBookOpen aria-hidden="true" /> Smart Study</div>
+        <div className="auth-aside-copy">
+          <h1>Make time for what matters.</h1>
+          <p>Build a study rhythm that works for you, stay on track, and see your progress take shape.</p>
+        </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-indigo-100">
+          <span className="flex items-center gap-2"><FiCheckCircle aria-hidden="true" /> Personal study plans</span>
+          <span className="flex items-center gap-2"><FiClock aria-hidden="true" /> Focused sessions</span>
+        </div>
+      </aside>
+      <section className="auth-content">
+        <div className="auth-panel">
+        <h2>{isSignup ? "Create your account" : "Welcome back"}</h2>
+        <p>{isSignup ? "Start building a more consistent study routine." : "Log in to continue with your study plan."}</p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="mt-7 space-y-5">
           {isSignup && (
             <div>
-              <label className="block font-semibold mb-1 text-white">Name</label>
+              <label htmlFor="auth-name">Name</label>
               <input
+                id="auth-name"
                 type="text"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full border p-2 rounded bg-white/10 text-white placeholder-gray-300"
+                placeholder="Your name"
               />
             </div>
           )}
 
           <div>
-            <label className="block font-semibold mb-1 text-white">Email</label>
+            <label htmlFor="auth-email">Email</label>
             <input
+              id="auth-email"
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full border p-2 rounded bg-white/10 text-white placeholder-gray-300"
+              placeholder="you@example.com"
             />
           </div>
 
           <div>
-            <label className="block font-semibold mb-1 text-white">
-              Password
-            </label>
+            <label htmlFor="auth-password">Password</label>
             <input
+              id="auth-password"
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
-              className="w-full border p-2 rounded bg-white/10 text-white placeholder-gray-300"
+              placeholder="Enter your password"
             />
           </div>
 
-          <button
-            type="submit"
-            className="w-full bg-purple-600 text-white py-2 rounded font-semibold hover:bg-purple-700"
-          >
-            {isSignup ? "Sign Up" : "Log In"}
+          <button type="submit" className="auth-submit">
+            {isSignup ? "Create account" : "Log in"}
           </button>
         </form>
 
-        <p className="text-sm text-center mt-4 text-white">
+        <p className="mt-6 text-center text-sm text-slate-600">
           {isSignup ? "Already have an account?" : "Don't have an account?"}{" "}
           <button
             onClick={() => {
               setIsSignup(!isSignup);
               setResponseMessage(null);
             }}
-            className="text-blue-400 hover:underline"
+            className="auth-switch hover:underline"
           >
-            {isSignup ? "Log In" : "Sign Up"}
+            {isSignup ? "Log in" : "Sign up"}
           </button>
         </p>
 
@@ -137,8 +142,8 @@ const AuthForm = () => {
           <div
             className={`mt-6 p-4 text-sm rounded break-words ${
               isError
-                ? "bg-red-100 text-red-800"
-                : "bg-green-100 text-green-800"
+                ? "border border-red-200 bg-red-50 text-red-800"
+                : "border border-green-200 bg-green-50 text-green-800"
             }`}
           >
             <strong>{isError ? "Error" : "Success"}:</strong>
@@ -147,8 +152,9 @@ const AuthForm = () => {
             </pre>
           </div>
         )}
-      </div>
-    </div>
+        </div>
+      </section>
+    </main>
   );
 };
 

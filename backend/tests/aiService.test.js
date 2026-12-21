@@ -53,13 +53,27 @@ test("Gemini generation returns provider token usage without estimating missing 
   assert.equal(await generateText("prompt"), "legacy text");
 });
 
-test("Gemini service hides provider errors and rejects empty responses", async () => {
+test("Gemini service wraps provider errors while retaining the cause and rejects empty responses", async () => {
   const failingGenerator = createTextGenerator({
     models: { generateContent: async () => { throw new Error("secret provider details"); } },
   }, () => "configured-model");
   await assert.rejects(failingGenerator("prompt"), (error) => {
     assert.equal(error.message, "Gemini request failed");
+    assert.equal(error.statusCode, 502);
     assert.equal(error.message.includes("secret"), false);
+    assert.equal(error.cause.message, "secret provider details");
+    return true;
+  });
+
+  const quotaCause = new Error("daily request quota exceeded");
+  quotaCause.status = 429;
+  const quotaGenerator = createTextGenerator({
+    models: { generateContent: async () => { throw quotaCause; } },
+  }, () => "configured-model");
+  await assert.rejects(quotaGenerator("prompt"), (error) => {
+    assert.equal(error.message, "Gemini request failed");
+    assert.equal(error.statusCode, 429);
+    assert.equal(error.cause, quotaCause);
     return true;
   });
 

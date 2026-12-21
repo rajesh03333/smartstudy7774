@@ -29,36 +29,47 @@ function manualPercentage(reviews, key) {
 }
 
 function summarizeVariant(results, topK, totalQuestions) {
-  const successful = results.filter((result) => !result.error);
+  const retrievalSuccessful = results.filter((result) => !result.error);
+  const generationSuccessful = retrievalSuccessful.filter(
+    (result) => !result.generationError
+  );
+  const generationFailed = retrievalSuccessful.filter(
+    (result) => result.generationError
+  );
   const correctness = manualPercentage(
-    successful.map((result) => result.manualReview),
+    generationSuccessful.map((result) => result.manualReview),
     "correctness"
   );
   const faithfulness = manualPercentage(
-    successful.map((result) => result.manualReview),
+    generationSuccessful.map((result) => result.manualReview),
     "faithfulness"
   );
 
   return {
     totalQuestions,
-    successfulQuestions: successful.length,
-    failedQuestions: totalQuestions - successful.length,
-    averagePrecisionAtK: average(successful.map((result) => result.precisionAtK)),
+    successfulQuestions: generationSuccessful.length,
+    failedQuestions: totalQuestions - generationSuccessful.length,
+    retrievalSuccessfulQuestions: retrievalSuccessful.length,
+    retrievalFailedQuestions: totalQuestions - retrievalSuccessful.length,
+    generationFailedQuestions: generationFailed.length,
+    averagePrecisionAtK: average(
+      retrievalSuccessful.map((result) => result.precisionAtK)
+    ),
     averageRetrievalLatencyMs: average(
-      successful.map((result) => result.retrievalLatencyMs)
+      retrievalSuccessful.map((result) => result.retrievalLatencyMs)
     ),
     averageGenerationLatencyMs: average(
-      successful.map((result) => result.generationLatencyMs)
+      generationSuccessful.map((result) => result.generationLatencyMs)
     ),
     averageEndToEndLatencyMs: average(
-      successful.map((result) => result.endToEndLatencyMs)
+      retrievalSuccessful.map((result) => result.endToEndLatencyMs)
     ),
     averageSimilarityScore: average(
-      successful.map((result) => result.averageSimilarityScore)
+      retrievalSuccessful.map((result) => result.averageSimilarityScore)
     ),
-    averageInputTokens: average(successful.map((result) => result.inputTokens)),
-    averageOutputTokens: average(successful.map((result) => result.outputTokens)),
-    averageTotalTokens: average(successful.map((result) => result.totalTokens)),
+    averageInputTokens: average(generationSuccessful.map((result) => result.inputTokens)),
+    averageOutputTokens: average(generationSuccessful.map((result) => result.outputTokens)),
+    averageTotalTokens: average(generationSuccessful.map((result) => result.totalTokens)),
     answerCorrectnessPercentage: correctness.percentage,
     answerCorrectnessReviewed: correctness.reviewed,
     faithfulnessPercentage: faithfulness.percentage,

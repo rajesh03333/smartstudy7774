@@ -70,6 +70,37 @@ function normalizeManualReview(review = {}) {
   };
 }
 
+async function runEvaluationStage(stage, operation) {
+  try {
+    return await operation();
+  } catch (error) {
+    if (error && typeof error === "object") {
+      error.evaluationStage = stage;
+    }
+    throw error;
+  }
+}
+
+function getFailureDetails(error) {
+  const providerError = error?.cause;
+  let details = String(providerError?.message || error?.message || "Unknown error");
+  for (const secret of [
+    process.env.GEMINI_API_KEY,
+    process.env.MONGO_URI,
+    process.env.ATLAS_URI,
+  ]) {
+    if (secret) details = details.split(secret).join("[REDACTED]");
+  }
+  return {
+    details: details.slice(0, 500),
+    providerStatus: Number.isInteger(providerError?.status)
+      ? providerError.status
+      : Number.isInteger(providerError?.statusCode)
+        ? providerError.statusCode
+        : null,
+  };
+}
+
 async function assertCaseOwnership(testCase) {
   const userId = new mongoose.Types.ObjectId(testCase.userId);
   const documentIds = testCase.documentIds.map((id) => new mongoose.Types.ObjectId(id));
@@ -104,26 +135,46 @@ async function assertCaseOwnership(testCase) {
 
 async function runVariant(testCase, resources, topK) {
   const startedAt = performance.now();
-  const queryVector = await embedQuestion(testCase.question);
-  const { chunks, retrievalLatencyMs } = await retrieveChunks({
-    DocumentChunk: resources.DocumentChunk,
-    queryVector,
-    userId: resources.userId,
-    documentIds: resources.documentIds,
-    topK,
-  });
+  const queryVector = await runEvaluationStage(
+    "embedding",
+    () => embedQuestion(testCase.question)
+  );
+  const { chunks, retrievalLatencyMs } = await runEvaluationStage(
+    "retrieval",
+    () => retrieveChunks({
+      DocumentChunk: resources.DocumentChunk,
+      queryVector,
+      userId: resources.userId,
+      documentIds: resources.documentIds,
+      topK,
+    })
+  );
   const retrievalMetrics = buildRetrievalMetrics(chunks, topK, retrievalLatencyMs);
   let answer = "The selected notes do not provide enough information to answer this question.";
   let generationLatencyMs = null;
   let usage = { inputTokens: null, outputTokens: null, totalTokens: null };
+  let generationError = null;
 
   if (chunks.length) {
     const prompt = buildRagPrompt(chunks, resources.documentNames, testCase.question);
     const generationStartedAt = performance.now();
-    const generation = await generateTextWithMetadata(prompt);
-    generationLatencyMs = performance.now() - generationStartedAt;
-    answer = generation.text.trim();
-    usage = generation.usage;
+    try {
+      const generation = await runEvaluationStage(
+        "generation",
+        () => generateTextWithMetadata(prompt)
+      );
+      generationLatencyMs = performance.now() - generationStartedAt;
+      answer = generation.text.trim();
+      usage = generation.usage;
+    } catch (error) {
+      generationError = {
+        error: Number.isInteger(error.statusCode)
+          ? `request_failed_${error.statusCode}`
+          : "request_failed",
+        stage: error.evaluationStage || "generation",
+        ...getFailureDetails(error),
+      };
+    }
   }
 
   const retrievedChunkIds = chunks.map((chunk) => String(chunk._id));
@@ -149,6 +200,7 @@ async function runVariant(testCase, resources, topK) {
     outputTokens: usage.outputTokens,
     totalTokens: usage.totalTokens,
     manualReview,
+    generationError,
   };
 }
 
@@ -161,11 +213,20 @@ async function run() {
 
   const dataset = JSON.parse(await fs.readFile(path.resolve(datasetPath), "utf8"));
   validateDataset(dataset);
+  const limitFlag = process.argv.indexOf("--limit", 3);
+  let evaluationCases = dataset.cases;
+  if (limitFlag !== -1) {
+    const limit = Number(process.argv[limitFlag + 1]);
+    if (!Number.isInteger(limit) || limit < 1 || limit > dataset.cases.length) {
+      throw new Error(`--limit must be an integer from 1 to ${dataset.cases.length}`);
+    }
+    evaluationCases = dataset.cases.slice(0, limit);
+  }
   await mongoose.connect(process.env.MONGO_URI);
   try {
     const resultsByTopK = { 5: [], 6: [] };
     const outputCases = [];
-    for (const testCase of dataset.cases) {
+    for (const testCase of evaluationCases) {
       const resources = await assertCaseOwnership(testCase);
       const variants = {};
       for (const topK of topKs) {
@@ -177,6 +238,8 @@ async function run() {
             error: Number.isInteger(error.statusCode)
               ? `request_failed_${error.statusCode}`
               : "request_failed",
+            stage: error.evaluationStage || "unknown",
+            ...getFailureDetails(error),
           };
         }
         resultsByTopK[topK].push(variants[topK]);
@@ -193,7 +256,7 @@ async function run() {
     }
 
     process.stdout.write(`${JSON.stringify({
-      report: buildEvaluationReport(dataset.cases, resultsByTopK),
+      report: buildEvaluationReport(evaluationCases, resultsByTopK),
       cases: outputCases,
     }, null, 2)}\n`);
   } finally {

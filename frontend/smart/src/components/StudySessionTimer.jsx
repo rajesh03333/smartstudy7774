@@ -74,11 +74,11 @@ const StudySessionTimer = ({
 
   if (isCurrentSession || isFinishedSession) {
     return (
-      <div className="mt-3 rounded-lg border border-indigo-200 bg-white/80 p-3">
+      <div className="timer-panel mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-sm font-semibold">
-              Session {activeSession.status}
+              <span className="capitalize">Session {activeSession.status}</span>
             </p>
             <p className="font-mono text-lg" aria-live="off">
               {formatDuration(elapsedSeconds)}
@@ -91,7 +91,7 @@ const StudySessionTimer = ({
             {activeSession.status === "running" && (
               <button
                 type="button"
-                className="rounded bg-amber-500 px-3 py-1 text-sm text-white disabled:opacity-60"
+                className="ui-button border border-amber-200 bg-amber-50 text-amber-800 disabled:opacity-60"
                 disabled={isBusy}
                 onClick={() => onAction("pause", task)}
               >
@@ -101,7 +101,7 @@ const StudySessionTimer = ({
             {activeSession.status === "paused" && (
               <button
                 type="button"
-                className="rounded bg-green-600 px-3 py-1 text-sm text-white disabled:opacity-60"
+                className="ui-button border border-green-200 bg-green-50 text-green-800 disabled:opacity-60"
                 disabled={isBusy}
                 onClick={() => onAction("resume", task)}
               >
@@ -111,7 +111,7 @@ const StudySessionTimer = ({
             {unfinished && (
               <button
                 type="button"
-                className="rounded bg-indigo-600 px-3 py-1 text-sm text-white disabled:opacity-60"
+                className="ui-button ui-button-primary disabled:opacity-60"
                 disabled={isBusy}
                 onClick={() => onAction("finish", task)}
               >
@@ -121,7 +121,7 @@ const StudySessionTimer = ({
             {isFinishedSession && (
               <button
                 type="button"
-                className="rounded bg-indigo-600 px-3 py-1 text-sm text-white disabled:opacity-60"
+                className="ui-button ui-button-primary disabled:opacity-60"
                 disabled={isBusy || Boolean(unfinished)}
                 onClick={() => onAction("start", task)}
               >
@@ -131,7 +131,7 @@ const StudySessionTimer = ({
           </div>
         </div>
         {targetReached && (
-          <p role="status" className="mt-2 text-sm font-medium text-indigo-700">
+          <p role="status" className="mt-3 rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-800">
             Your planned study time is complete! You can continue or finish the session.
           </p>
         )}
@@ -149,7 +149,7 @@ const StudySessionTimer = ({
       )}
       <button
         type="button"
-        className="rounded bg-indigo-600 px-3 py-1 text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+        className="ui-button ui-button-primary disabled:cursor-not-allowed disabled:opacity-50"
         disabled={isBusy || Boolean(unfinished) || !task.taskId}
         onClick={() => onAction("start", task)}
       >

@@ -728,10 +728,10 @@ const Dashboard = () => {
   );
 
   const getCompletionColor = (percent) => {
-    if (percent === 100) return "bg-green-400";
-    if (percent >= 75) return "bg-blue-400";
-    if (percent >= 50) return "bg-yellow-400";
-    return "bg-red-400";
+    if (percent === 100) return "bg-green-200";
+    if (percent >= 75) return "bg-indigo-100";
+    if (percent >= 50) return "bg-amber-100";
+    return "bg-slate-100";
   };
 
   if (isLoading) {
@@ -746,10 +746,10 @@ const Dashboard = () => {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">Error Loading Data</h1>
+          <h1 className="mb-4 text-2xl font-bold">Error loading your study plan</h1>
           <button
             onClick={fetchAllData}
-            className="bg-blue-500 text-white px-4 py-2 rounded"
+            className="ui-button ui-button-primary"
           >
             Retry
           </button>
@@ -759,36 +759,36 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-pink-50 to-yellow-100 p-4">
-      {/* Header */}
-      <div className="flex justify-between items-center bg-white p-4 rounded-xl shadow mb-6">
-        <div className="text-lg font-bold">
-          {examName} in {daysLeft} days
+    <div className="app-page">
+      <header className="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-indigo-600">
+            {format(today, "EEEE, MMMM d")}
+          </p>
+          <h1 className="page-heading">Good to see you{userName ? `, ${userName}` : ""}</h1>
+          <p className="page-description">
+            {examName ? `${examName} · ${daysLeft >= 0 ? `${daysLeft} days remaining` : "schedule complete"}` : "Your study plan and progress at a glance."}
+          </p>
         </div>
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold">SmartStudy</h1>
-          <button className="rounded bg-indigo-600 px-3 py-2 text-sm text-white" onClick={() => navigate("/schedules")}>
-            My schedules
-          </button>
-          <button className="rounded bg-emerald-600 px-3 py-2 text-sm text-white" onClick={() => navigate("/documents")}>
-            Notes
-          </button>
-        </div>
-        <div className="flex items-center space-x-4">
-          {/* <FaBell className="text-xl text-gray-600" />
-          <FaCog className="text-xl text-gray-600" /> */}
           <div className="relative" ref={profileMenuRef}>
-            <button onClick={() => setShowProfileMenu((prev) => !prev)}>
+            <button
+              type="button"
+              aria-label="Open profile menu"
+              aria-expanded={showProfileMenu}
+              className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white"
+              onClick={() => setShowProfileMenu((prev) => !prev)}
+            >
               <FaUserCircle className="text-3xl text-gray-700 cursor-pointer" />
             </button>
 
             {showProfileMenu && (
-              <div className="absolute right-0 mt-2 w-40 bg-white shadow-lg rounded-lg py-2 z-50 cursor-pointer ">
-                <h2 className="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm font-bold">
+              <div className="absolute right-0 z-50 mt-2 w-48 cursor-pointer rounded-xl border border-slate-200 bg-white py-2 shadow-lg">
+                <h2 className="w-full px-4 py-2 text-left text-sm font-semibold text-slate-800">
                   {userName}
                 </h2>
                 <button
-                  className="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm cursor-pointer font-bold"
+                  className="w-full px-4 py-2 text-left text-sm font-medium text-slate-600 hover:bg-slate-50"
                   onClick={handleLogout}
                 >
                   Logout
@@ -797,25 +797,28 @@ const Dashboard = () => {
             )}
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Main Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-4">
         {/* Left Column */}
-        <div className="lg:col-span-3 space-y-6">
+        <div className="space-y-6 xl:col-span-3">
           {/* Selected Date's Tasks */}
-          <div className="bg-white p-6 rounded-xl shadow">
-            <h2 className="text-lg font-semibold mb-2">Hi, {userName}</h2>
+          <div className="surface-card p-5 sm:p-6">
+            <div className="mb-5">
+              <h2 className="text-lg font-semibold tracking-tight">Your study day</h2>
+              <p className="mt-1 text-sm text-slate-500">A clear view of what you planned and what’s next.</p>
+            </div>
             {sessionError && (
               <p role="alert" className="mb-3 rounded bg-red-100 p-3 text-sm text-red-800">
                 {sessionError}
               </p>
             )}
-            <div className="mb-4 flex items-center justify-between gap-2">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 aria-label="Previous day"
-                className="rounded px-3 py-1 hover:bg-gray-100"
+                className="ui-button ui-button-secondary px-2 sm:px-3"
                 onClick={() => {
                   const previousDate = subDays(selectedDate, 1);
                   selectDate(previousDate);
@@ -823,13 +826,13 @@ const Dashboard = () => {
               >
                 ‹ Previous day
               </button>
-              <h3 className="text-center text-gray-600">
+              <h3 className="text-center text-sm font-medium text-slate-700 sm:text-base">
                 Tasks for {format(selectedDate, "EEEE, MMMM d, yyyy")}
               </h3>
               <button
                 type="button"
                 aria-label="Next day"
-                className="rounded px-3 py-1 hover:bg-gray-100"
+                className="ui-button ui-button-secondary px-2 sm:px-3"
                 onClick={() => {
                   const nextDate = addDays(selectedDate, 1);
                   selectDate(nextDate);
@@ -868,7 +871,7 @@ const Dashboard = () => {
                 </div>
               )}
             {todayTasks.length === 0 ? (
-              <p className="rounded bg-gray-50 p-4 text-gray-600">
+              <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50 p-5 text-sm text-slate-500">
                 No study tasks scheduled for this day.
               </p>
             ) : (
@@ -877,12 +880,14 @@ const Dashboard = () => {
                   {todayTasks.map((task, index) => (
                     <li
                       key={`${task.subject}-${task.task}-${index}`}
-                      className="flex items-center justify-between p-3 bg-blue-100 rounded"
+                      className={`flex flex-wrap items-start justify-between gap-3 rounded-xl border p-4 ${
+                        task.completed ? "border-green-200 bg-green-50/50" : "border-slate-200 bg-white"
+                      }`}
                     >
                       <div>
-                        <p className="font-medium">{toCamelCase(task.subject)}</p>
-                        {task.task && <p className="text-sm text-gray-700">{task.task}</p>}
-                        <p className="text-sm text-gray-600">{task.hours} hrs</p>
+                        <p className="font-semibold text-slate-800">{toCamelCase(task.subject)}</p>
+                        {task.task && <p className="mt-0.5 text-sm text-slate-600">{task.task}</p>}
+                        <p className="mt-1 text-xs font-medium text-slate-500">{task.hours} hrs planned</p>
                         <StudySessionTimer
                           task={task}
                           scheduleId={studyPlanId}
@@ -894,7 +899,7 @@ const Dashboard = () => {
                       {task.taskId && !task.completed && (
                           <button
                             type="button"
-                            className="ml-2 rounded border border-indigo-300 px-2 py-1 text-xs text-indigo-700 hover:bg-indigo-50"
+                            className="ui-button ui-button-secondary ml-auto min-h-8 px-2 py-1 text-xs"
                             onClick={() => openReschedule(task)}
                           >
                             Reschedule
@@ -905,7 +910,7 @@ const Dashboard = () => {
                         checked={task.completed || false}
                         onChange={() => toggleTask(index)}
                         aria-label={`Mark ${task.subject}${task.task ? `: ${task.task}` : ""} complete`}
-                        className="h-5 w-5"
+                        className="h-5 w-5 accent-indigo-600"
                       />
                     </li>
                   ))}
@@ -913,15 +918,15 @@ const Dashboard = () => {
                 <div className="mt-4 text-sm">
                   Completed: {completedDayHours} / {totalDayHours} hrs
                 </div>
-                <div className="w-full h-3 bg-gray-300 rounded mt-1">
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className={`h-3 rounded ${getCompletionColor(percentComplete)}`}
+                    className={`h-full rounded-full transition-[width] duration-300 ${percentComplete === 100 ? "bg-green-500" : "bg-indigo-500"}`}
                     style={{ width: `${percentComplete}%` }}
                   />
                 </div>
               </>
             )}
-            <section className="mt-6 border-t pt-4">
+            <section className="mt-6 border-t border-slate-100 pt-4">
               <h3 className="font-semibold">
                 Study session history — {format(selectedDate, "MMMM d, yyyy")}
               </h3>
@@ -955,7 +960,7 @@ const Dashboard = () => {
             </section>
           </div>
 
-          <div className="bg-white p-6 rounded-xl shadow space-y-5">
+          <div className="surface-card space-y-5 p-5 sm:p-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h3 className="text-lg font-semibold">Study history and analytics</h3>
@@ -996,23 +1001,23 @@ const Dashboard = () => {
             {analytics && (
               <>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded bg-indigo-50 p-3">
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <p className="text-xs text-gray-600">Total actual</p>
                     <p className="font-semibold">{(analytics.totalActualSeconds / 3600).toFixed(2)} hrs</p>
                   </div>
-                  <div className="rounded bg-indigo-50 p-3">
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <p className="text-xs text-gray-600">Finished sessions</p>
                     <p className="font-semibold">{analytics.completedSessions}</p>
                   </div>
-                  <div className="rounded bg-indigo-50 p-3">
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <p className="text-xs text-gray-600">Planned</p>
                     <p className="font-semibold">{(analytics.plannedSeconds / 3600).toFixed(2)} hrs</p>
                   </div>
-                  <div className="rounded bg-indigo-50 p-3">
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <p className="text-xs text-gray-600">Completed tasks</p>
                     <p className="font-semibold">{((analytics.totalCompletedSeconds || 0) / 3600).toFixed(2)} hrs</p>
                   </div>
-                  <div className="rounded bg-indigo-50 p-3">
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <p className="text-xs text-gray-600">Average per day</p>
                     <p className="font-semibold">
                       {analytics.daily?.length
@@ -1021,17 +1026,17 @@ const Dashboard = () => {
                     </p>
                   </div>
                 </div>
-                <div className="h-72">
+                <div className="h-72 min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={analyticsChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="label" />
-                      <YAxis unit="h" />
-                      <Tooltip />
+                      <CartesianGrid stroke="#e9edf4" strokeDasharray="3 3" />
+                      <XAxis dataKey="label" tick={{ fill: "#738096", fontSize: 11 }} />
+                      <YAxis unit="h" tick={{ fill: "#738096", fontSize: 11 }} />
+                      <Tooltip contentStyle={{ borderRadius: 10, borderColor: "#e3e8f0" }} />
                       <Legend />
-                      <Bar dataKey="plannedHours" name="Planned hours" fill="#93c5fd" />
-                      <Bar dataKey="completedHours" name="Completed task hours" fill="#22c55e" />
-                      <Bar dataKey="actualHours" name="Actual hours" fill="#6366f1" />
+                      <Bar dataKey="plannedHours" name="Planned hours" fill="#cbd5e1" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="completedHours" name="Completed task hours" fill="#86b99a" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="actualHours" name="Actual hours" fill="#6366f1" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -1075,10 +1080,10 @@ const Dashboard = () => {
           </div>
 
           {/* Subject Progress */}
-          <div className="bg-white p-4 rounded-xl shadow">
+          <div className="surface-card p-4">
             <h3 className="font-semibold mb-2">Need Help?</h3>
             <button
-              className="bg-purple-500 text-white px-4 py-2 rounded"
+              className="ui-button ui-button-primary"
               onClick={() => setShowChat(true)}
             >
               Ask AI
@@ -1095,14 +1100,14 @@ const Dashboard = () => {
         </div>
 
         {/* Right Column */}
-        <div className="lg:col-span-1 space-y-6">
+        <div className="min-w-0 space-y-6">
           {/* Calendar */}
-          <div className="bg-white p-4 rounded-xl shadow">
+          <div className="surface-card p-4">
             <div className="mb-3 flex items-center justify-between">
               <button
                 type="button"
                 aria-label="Previous month"
-                className="rounded px-2 py-1 hover:bg-gray-100"
+                className="ui-button ui-button-secondary min-h-8 px-2 py-1"
                 onClick={() => setCalendarMonth((month) => subMonths(month, 1))}
               >
                 ‹
@@ -1111,7 +1116,7 @@ const Dashboard = () => {
               <button
                 type="button"
                 aria-label="Next month"
-                className="rounded px-2 py-1 hover:bg-gray-100"
+                className="ui-button ui-button-secondary min-h-8 px-2 py-1"
                 onClick={() => setCalendarMonth((month) => addMonths(month, 1))}
               >
                 ›
@@ -1122,7 +1127,7 @@ const Dashboard = () => {
             </p>
             <div className="grid grid-cols-7 gap-1 text-xs text-center">
               {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
-                <div key={d} className="font-bold text-gray-500">
+                <div key={d} className="font-semibold text-slate-400">
                   {d}
                 </div>
               ))}
@@ -1148,20 +1153,20 @@ const Dashboard = () => {
                     onClick={() => {
                       selectDate(day);
                     }}
-                    className={`relative rounded p-1 ${
+                    className={`relative min-h-9 rounded-lg p-1 font-medium transition ${
                       isSelected
-                        ? "bg-indigo-600 text-white"
+                        ? "bg-indigo-600 text-white shadow-sm"
                         : isOutsideSchedule
-                          ? "text-gray-400 hover:bg-gray-100"
-                          : getCompletionColor(completion)
-                    } ${isToday && !isSelected ? "ring-2 ring-blue-700" : ""}`}
+                          ? "text-slate-300 hover:bg-slate-50"
+                          : `${getCompletionColor(completion)} text-slate-700 hover:bg-indigo-50`
+                    } ${isToday && !isSelected ? "ring-1 ring-indigo-400" : ""}`}
                   >
                     {format(day, "d")}
                     {hasTasks && (
                       <span
                         aria-hidden="true"
                         className={`absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full ${
-                          isSelected ? "bg-white" : "bg-indigo-700"
+                          isSelected ? "bg-white" : completion === 100 ? "bg-green-600" : "bg-indigo-500"
                         }`}
                       />
                     )}
@@ -1172,7 +1177,7 @@ const Dashboard = () => {
           </div>
 
           {/* Motivation */}
-          <div className="bg-white p-4 rounded-xl shadow">
+          <div className="surface-card p-4">
             <h3 className="font-semibold mb-2">Motivation</h3>
             <p className="text-sm italic text-gray-700">"{quote}"</p>
           </div>
@@ -1239,23 +1244,26 @@ const Dashboard = () => {
         </div>
       )}
       {showChat && (
-        <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] bg-white shadow-xl rounded-xl p-4 border z-50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="w-[500px] max-w-full rounded-xl border border-slate-200 bg-white p-5 shadow-xl">
           <div className="flex justify-between items-center mb-2">
-            <h3 className="font-bold text-purple-600">Ask AI</h3>
+            <h3 className="font-semibold text-indigo-700">Ask AI</h3>
             <button
               onClick={() => {
                 setShowChat(false);
                 setAiQuestion("");
                 setAiAnswer("");
               }}
-              className="text-red-500 font-bold text-lg"
+              type="button"
+              aria-label="Close Ask AI"
+              className="rounded-md px-2 py-1 text-slate-500 hover:bg-slate-100"
             >
               ❌
             </button>
           </div>
 
           <textarea
-            className="w-full border rounded p-2 text-sm resize-none h-32"
+            className="w-full resize-none rounded-lg border p-3 text-sm"
             placeholder="Type your question..."
             value={aiQuestion}
             onChange={(e) => setAiQuestion(e.target.value)}
@@ -1264,16 +1272,17 @@ const Dashboard = () => {
           <button
             onClick={handleAskAI}
             disabled={isAsking}
-            className="bg-purple-500 text-white mt-2 px-3 py-1 rounded text-sm"
+            className="ui-button ui-button-primary mt-2"
           >
             {isAsking ? "Thinking..." : "Ask"}
           </button>
 
           {aiAnswer && (
-            <div className="mt-3 p-2 bg-gray-100 text-sm rounded h-40 overflow-y-auto whitespace-pre-wrap">
+            <div className="mt-3 max-h-60 overflow-y-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-sm">
               {aiAnswer}
             </div>
           )}
+        </div>
         </div>
       )}
     </div>

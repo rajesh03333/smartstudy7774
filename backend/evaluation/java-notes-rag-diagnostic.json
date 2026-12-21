@@ -1,0 +1,259 @@
+{
+  "report": {
+    "totalQuestionsEvaluated": 1,
+    "automaticMetrics": [
+      "precisionAtK",
+      "retrievalLatencyMs",
+      "generationLatencyMs",
+      "endToEndLatencyMs",
+      "similarityScore",
+      "inputTokens",
+      "outputTokens",
+      "totalTokens"
+    ],
+    "manualMetrics": [
+      "answerCorrectness",
+      "faithfulness",
+      "unsupportedClaims"
+    ],
+    "topK": {
+      "5": {
+        "totalQuestions": 1,
+        "successfulQuestions": 0,
+        "failedQuestions": 1,
+        "retrievalSuccessfulQuestions": 1,
+        "retrievalFailedQuestions": 0,
+        "generationFailedQuestions": 1,
+        "averagePrecisionAtK": 1,
+        "averageRetrievalLatencyMs": 548.8824,
+        "averageGenerationLatencyMs": null,
+        "averageEndToEndLatencyMs": 1405.8659000000002,
+        "averageSimilarityScore": 0.8518810153007508,
+        "averageInputTokens": null,
+        "averageOutputTokens": null,
+        "averageTotalTokens": null,
+        "answerCorrectnessPercentage": null,
+        "answerCorrectnessReviewed": 0,
+        "faithfulnessPercentage": null,
+        "faithfulnessReviewed": 0,
+        "topK": 5,
+        "precisionDenominator": 5,
+        "evaluationMethod": {
+          "precisionAtK": "Automatically measured against manually labelled relevant chunk IDs",
+          "correctnessAndFaithfulness": "Manual review; unreviewed cases are excluded",
+          "unsupportedClaims": "Manual review recorded per case; not automatically inferred"
+        }
+      },
+      "6": {
+        "totalQuestions": 1,
+        "successfulQuestions": 0,
+        "failedQuestions": 1,
+        "retrievalSuccessfulQuestions": 1,
+        "retrievalFailedQuestions": 0,
+        "generationFailedQuestions": 1,
+        "averagePrecisionAtK": 0.8333333333333334,
+        "averageRetrievalLatencyMs": 103.85189999999966,
+        "averageGenerationLatencyMs": null,
+        "averageEndToEndLatencyMs": 1022.8075000000003,
+        "averageSimilarityScore": 0.8470425506432852,
+        "averageInputTokens": null,
+        "averageOutputTokens": null,
+        "averageTotalTokens": null,
+        "answerCorrectnessPercentage": null,
+        "answerCorrectnessReviewed": 0,
+        "faithfulnessPercentage": null,
+        "faithfulnessReviewed": 0,
+        "topK": 6,
+        "precisionDenominator": 6,
+        "evaluationMethod": {
+          "precisionAtK": "Automatically measured against manually labelled relevant chunk IDs",
+          "correctnessAndFaithfulness": "Manual review; unreviewed cases are excluded",
+          "unsupportedClaims": "Manual review recorded per case; not automatically inferred"
+        }
+      }
+    },
+    "comparison": {
+      "averagePrecisionAtK": {
+        "top5": 1,
+        "top6": 0.8333333333333334,
+        "top6MinusTop5": -0.16666666666666663
+      },
+      "averageRetrievalLatencyMs": {
+        "top5": 548.8824,
+        "top6": 103.85189999999966,
+        "top6MinusTop5": -445.0305000000003
+      },
+      "averageGenerationLatencyMs": {
+        "top5": null,
+        "top6": null,
+        "top6MinusTop5": null
+      },
+      "averageEndToEndLatencyMs": {
+        "top5": 1405.8659000000002,
+        "top6": 1022.8075000000003,
+        "top6MinusTop5": -383.0583999999999
+      },
+      "averageSimilarityScore": {
+        "top5": 0.8518810153007508,
+        "top6": 0.8470425506432852,
+        "top6MinusTop5": -0.004838464657465624
+      },
+      "averageInputTokens": {
+        "top5": null,
+        "top6": null,
+        "top6MinusTop5": null
+      },
+      "averageOutputTokens": {
+        "top5": null,
+        "top6": null,
+        "top6MinusTop5": null
+      },
+      "averageTotalTokens": {
+        "top5": null,
+        "top6": null,
+        "top6MinusTop5": null
+      },
+      "answerCorrectnessPercentage": {
+        "top5": null,
+        "top6": null,
+        "top6MinusTop5": null
+      },
+      "faithfulnessPercentage": {
+        "top5": null,
+        "top6": null,
+        "top6MinusTop5": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "java-rag-m40-001",
+      "question": "Summarize Java's origin and applications, its platform and security features, the roles of the JDK/JRE/JVM, and its variable and data-type categories.",
+      "expectedAnswer": "The notes identify Java as a language and platform developed by Sun Microsystems in 1995, with applications including desktop, web, enterprise, mobile, and embedded systems. They describe Java as portable through bytecode and as secured by the absence of explicit pointers and a JVM sandbox. The JVM provides the execution environment, the JRE supplies runtime software, and the JDK includes the JRE and development tools. Variables are local, instance, or static; types are primitive or non-primitive.",
+      "referenceInformation": "Origin, platform applications, security/portability, runtime components, and variable/type categories are covered across the five labeled chunks.",
+      "relevantChunkIds": [
+        "6b268b7fc80c79be7ec79408",
+        "6b268b7fc80c79be7ec79409",
+        "6b268b7fc80c79be7ec7940a",
+        "6b268b7fc80c79be7ec7940b",
+        "6b268b7fc80c79be7ec7940c"
+      ],
+      "evaluationNotes": "Five supporting chunks, manually matched to the requested facts.",
+      "variants": {
+        "5": {
+          "answer": "The selected notes do not provide enough information to answer this question.",
+          "retrievedChunkIds": [
+            "6b268b7fc80c79be7ec79408",
+            "6b268b7fc80c79be7ec7940b",
+            "6b268b7fc80c79be7ec7940a",
+            "6b268b7fc80c79be7ec79409",
+            "6b268b7fc80c79be7ec7940c"
+          ],
+          "similarityScores": [
+            {
+              "chunkId": "6b268b7fc80c79be7ec79408",
+              "score": 0.8574768304824829
+            },
+            {
+              "chunkId": "6b268b7fc80c79be7ec7940b",
+              "score": 0.856698751449585
+            },
+            {
+              "chunkId": "6b268b7fc80c79be7ec7940a",
+              "score": 0.8513427972793579
+            },
+            {
+              "chunkId": "6b268b7fc80c79be7ec79409",
+              "score": 0.8511030077934265
+            },
+            {
+              "chunkId": "6b268b7fc80c79be7ec7940c",
+              "score": 0.8427836894989014
+            }
+          ],
+          "chunksRetrieved": 5,
+          "topK": 5,
+          "precisionAtK": 1,
+          "retrievalLatencyMs": 548.8824,
+          "generationLatencyMs": null,
+          "endToEndLatencyMs": 1405.8659000000002,
+          "averageSimilarityScore": 0.8518810153007508,
+          "inputTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "manualReview": {
+            "correctness": null,
+            "faithfulness": null,
+            "unsupportedClaims": null,
+            "notes": ""
+          },
+          "generationError": {
+            "error": "request_failed_429",
+            "stage": "generation",
+            "details": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. ",
+            "providerStatus": 429
+          }
+        },
+        "6": {
+          "answer": "The selected notes do not provide enough information to answer this question.",
+          "retrievedChunkIds": [
+            "6b268b7fc80c79be7ec79408",
+            "6b268b7fc80c79be7ec7940b",
+            "6b268b7fc80c79be7ec7940a",
+            "6b268b7fc80c79be7ec79409",
+            "6b268b7fc80c79be7ec7940c",
+            "6b268b7fc80c79be7ec7941b"
+          ],
+          "similarityScores": [
+            {
+              "chunkId": "6b268b7fc80c79be7ec79408",
+              "score": 0.8574768304824829
+            },
+            {
+              "chunkId": "6b268b7fc80c79be7ec7940b",
+              "score": 0.856698751449585
+            },
+            {
+              "chunkId": "6b268b7fc80c79be7ec7940a",
+              "score": 0.8513427972793579
+            },
+            {
+              "chunkId": "6b268b7fc80c79be7ec79409",
+              "score": 0.8511030077934265
+            },
+            {
+              "chunkId": "6b268b7fc80c79be7ec7940c",
+              "score": 0.8427836894989014
+            },
+            {
+              "chunkId": "6b268b7fc80c79be7ec7941b",
+              "score": 0.822850227355957
+            }
+          ],
+          "chunksRetrieved": 6,
+          "topK": 6,
+          "precisionAtK": 0.8333333333333334,
+          "retrievalLatencyMs": 103.85189999999966,
+          "generationLatencyMs": null,
+          "endToEndLatencyMs": 1022.8075000000003,
+          "averageSimilarityScore": 0.8470425506432852,
+          "inputTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "manualReview": {
+            "correctness": null,
+            "faithfulness": null,
+            "unsupportedClaims": null,
+            "notes": ""
+          },
+          "generationError": {
+            "error": "request_failed_429",
+            "stage": "generation",
+            "details": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. ",
+            "providerStatus": 429
+          }
+        }
+      }
+    }
+  ]
+}

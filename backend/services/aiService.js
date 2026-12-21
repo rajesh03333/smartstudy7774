@@ -34,9 +34,12 @@ function createTextGeneratorWithMetadata(client, getModel = () =>
             : null,
         },
       };
-    } catch {
+    } catch (cause) {
       const error = new Error("Gemini request failed");
-      error.statusCode = 502;
+      error.statusCode = cause?.status === 429 || cause?.statusCode === 429
+        ? 429
+        : 502;
+      error.cause = cause;
       throw error;
     }
   };

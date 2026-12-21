@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FiFileText } from "react-icons/fi";
 
 const API_URL = "http://localhost:5000";
 const supportedTypes = ".pdf,.docx,.txt";
@@ -40,6 +41,15 @@ const Documents = () => {
   const [ragSources, setRagSources] = useState([]);
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [processingDocumentId, setProcessingDocumentId] = useState("");
+  const [questionCount, setQuestionCount] = useState(10);
+  const [quizDifficulty, setQuizDifficulty] = useState("medium");
+  const [quiz, setQuiz] = useState(null);
+  const [quizAnswers, setQuizAnswers] = useState([]);
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizResult, setQuizResult] = useState(null);
+  const [quizHistory, setQuizHistory] = useState([]);
+  const [isQuizLoading, setIsQuizLoading] = useState(false);
+  const [quizStartedAt, setQuizStartedAt] = useState(null);
 
   const fetchDocuments = useCallback(async () => {
     setIsLoading(true);
@@ -154,6 +164,93 @@ const Documents = () => {
     setImportantPoints(null);
     setRagAnswer("");
     setRagSources([]);
+    setQuiz(null);
+    setQuizAnswers([]);
+    setQuizIndex(0);
+    setQuizResult(null);
+    setQuizHistory([]);
+  };
+
+  const generateQuiz = async () => {
+    if (!selectedDocumentId || isQuizLoading) return;
+    setIsQuizLoading(true);
+    setError("");
+    setQuiz(null);
+    setQuizResult(null);
+    try {
+      const response = await axios.post(
+        `${API_URL}/api/quizzes/generate`,
+        {
+          documentId: selectedDocumentId,
+          numberOfQuestions: Number(questionCount),
+          difficulty: quizDifficulty,
+        },
+        { headers: authHeaders() }
+      );
+      setQuiz(response.data.quiz);
+      setQuizAnswers(Array(response.data.quiz.totalQuestions).fill(null));
+      setQuizIndex(0);
+      setQuizStartedAt(Date.now());
+    } catch (requestError) {
+      setError(requestError.response?.data?.error || "Could not generate the quiz");
+    } finally {
+      setIsQuizLoading(false);
+    }
+  };
+
+  const fetchQuizHistory = async () => {
+    setIsQuizLoading(true);
+    setError("");
+    try {
+      const response = await axios.get(
+        `${API_URL}/api/quizzes/history${selectedDocumentId ? `?documentId=${selectedDocumentId}` : ""}`,
+        { headers: authHeaders() }
+      );
+      setQuizHistory(response.data.attempts || []);
+    } catch (requestError) {
+      setError(requestError.response?.data?.error || "Could not load quiz history");
+    } finally {
+      setIsQuizLoading(false);
+    }
+  };
+
+  const submitQuiz = async () => {
+    if (!quiz || isQuizLoading) return;
+    if (!window.confirm("Submit this quiz now? You will not be able to change your answers afterward.")) return;
+    setIsQuizLoading(true);
+    setError("");
+    try {
+      const timeTaken = quizStartedAt
+        ? Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000))
+        : null;
+      const response = await axios.post(
+        `${API_URL}/api/quizzes/${quiz.id}/submit`,
+        { answers: quizAnswers, timeTaken },
+        { headers: authHeaders() }
+      );
+      setQuizResult(response.data.result);
+      await fetchQuizHistory();
+    } catch (requestError) {
+      setError(requestError.response?.data?.error || "Could not submit the quiz");
+    } finally {
+      setIsQuizLoading(false);
+    }
+  };
+
+  const openAttempt = async (attemptId) => {
+    setIsQuizLoading(true);
+    setError("");
+    try {
+      const response = await axios.get(
+        `${API_URL}/api/quizzes/attempts/${attemptId}`,
+        { headers: authHeaders() }
+      );
+      setQuizResult(response.data.result);
+    } catch (requestError) {
+      setError(requestError.response?.data?.error || "Could not open quiz result");
+    } finally {
+      setIsQuizLoading(false);
+    }
   };
 
   const generateSummary = async (refresh = false) => {
@@ -243,16 +340,17 @@ const Documents = () => {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-indigo-100 via-pink-50 to-yellow-100 p-4 sm:p-6">
+    <main className="app-page">
       <div className="mx-auto max-w-6xl">
         <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold">Notes & Documents</h1>
-            <p className="mt-1 text-gray-600">Upload private documents and inspect extracted text.</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">Notes & learning</p>
+            <h1 className="page-heading">Your learning library</h1>
+            <p className="page-description">Upload notes, get clear explanations, and turn documents into study material.</p>
           </div>
           <button
             type="button"
-            className="rounded border border-gray-500 px-4 py-2"
+            className="ui-button ui-button-secondary"
             onClick={() => navigate(-1)}
           >
             Back
@@ -260,20 +358,23 @@ const Documents = () => {
         </header>
 
         {error && (
-          <p role="alert" className="mb-4 rounded-lg bg-red-100 p-4 text-red-800">
+          <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
             {error}
           </p>
         )}
         {uploadMessage && (
-          <p role="status" className="mb-4 rounded-lg bg-green-100 p-4 text-green-800">
+          <p role="status" className="mb-4 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
             {uploadMessage}
           </p>
         )}
 
-        <section className="mb-6 rounded-xl bg-white p-5 shadow">
-          <h2 className="mb-3 text-lg font-semibold">Upload document</h2>
+        <section className="surface-card mb-6 p-5 sm:p-6">
+          <div className="mb-4">
+            <h2 className="text-lg font-semibold tracking-tight">Add a document</h2>
+            <p className="mt-1 text-sm text-slate-500">PDF, DOCX, and TXT files up to 10 MB are supported.</p>
+          </div>
           <div
-            className="rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50 p-6 text-center"
+            className="rounded-xl border-2 border-dashed border-indigo-200 bg-indigo-50/50 p-7 text-center"
             onDragOver={(event) => event.preventDefault()}
             onDrop={handleDrop}
           >
@@ -285,8 +386,8 @@ const Documents = () => {
               disabled={isUploading}
               onChange={(event) => selectFile(event.target.files?.[0] || null)}
             />
-            <p className="text-sm text-gray-700">
-              Drag and drop a PDF, DOCX, or TXT file, or{" "}
+            <p className="text-sm text-slate-700">
+              Drag a file here, or{" "}
               <button
                 type="button"
                 className="font-semibold text-indigo-700 underline"
@@ -296,11 +397,11 @@ const Documents = () => {
                 choose a file
               </button>
             </p>
-            <p className="mt-2 text-xs text-gray-500">Maximum file size: 10 MB</p>
+            <p className="mt-2 text-xs text-slate-500">PDF, DOCX, or TXT · Maximum size 10 MB</p>
           </div>
 
           {selectedFile && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
               <div>
                 <p className="font-medium">{selectedFile.name}</p>
                 <p className="text-sm text-gray-500">{formatSize(selectedFile.size)}</p>
@@ -308,7 +409,7 @@ const Documents = () => {
               <button
                 type="button"
                 disabled={isUploading}
-                className="rounded bg-indigo-600 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="ui-button ui-button-primary disabled:cursor-not-allowed disabled:opacity-60"
                 onClick={uploadDocument}
               >
                 {isUploading ? `Uploading ${uploadProgress}%` : "Upload"}
@@ -318,22 +419,200 @@ const Documents = () => {
         </section>
 
         {selectedDocumentId && (
-          <section className="mb-6 rounded-xl bg-white p-5 shadow">
+          <section className="surface-card mb-6 p-5 sm:p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold">Selected note learning tools</h2>
+              <div>
+                <h2 className="text-lg font-semibold tracking-tight">Learning tools</h2>
+                <p className="mt-1 text-sm text-slate-500">Use summaries, quizzes, and Q&A with the selected document.</p>
+              </div>
               <button
                 type="button"
-                className="text-sm text-indigo-700"
+                className="text-sm font-medium text-indigo-700 hover:text-indigo-900"
                 onClick={() => {
                   setSelectedDocumentId("");
                   setSummary("");
                   setImportantPoints(null);
                   setRagAnswer("");
                   setRagSources([]);
+                  setQuiz(null);
+                  setQuizAnswers([]);
+                  setQuizIndex(0);
+                  setQuizResult(null);
+                  setQuizHistory([]);
                 }}
               >
                 Clear selection
               </button>
+            </div>
+
+            <div className="mt-5 rounded-xl border border-slate-200 p-4 sm:p-5">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <h3 className="font-semibold">Quiz</h3>
+                <button
+                  type="button"
+                  className="ui-button ui-button-secondary min-h-9 text-indigo-700"
+                  disabled={isQuizLoading}
+                  onClick={fetchQuizHistory}
+                >
+                  Attempt history
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-end gap-3">
+                <label className="text-sm text-gray-700">
+                  Questions
+                  <select
+                    value={questionCount}
+                    onChange={(event) => setQuestionCount(Number(event.target.value))}
+                    className="mt-1 block rounded border px-3 py-2"
+                  >
+                    {[5, 10, 15, 20].map((count) => (
+                      <option key={count} value={count}>{count}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="text-sm text-gray-700">
+                  Difficulty
+                  <select
+                    value={quizDifficulty}
+                    onChange={(event) => setQuizDifficulty(event.target.value)}
+                    className="mt-1 block rounded border px-3 py-2"
+                  >
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  className="ui-button ui-button-primary disabled:opacity-60"
+                  disabled={isQuizLoading}
+                  onClick={generateQuiz}
+                >
+                  {isQuizLoading ? "Working..." : "Generate quiz"}
+                </button>
+              </div>
+
+              {quiz && !quizResult && (
+                <div className="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <p className="text-sm font-medium">
+                      Question {quizIndex + 1} of {quiz.totalQuestions}
+                    </p>
+                    <p className="text-xs text-gray-600">
+                      {quizAnswers.filter((answer) => answer !== null).length} answered
+                    </p>
+                  </div>
+                  <h4 className="font-semibold">{quiz.questions[quizIndex].question}</h4>
+                  <div className="mt-3 grid gap-2">
+                    {quiz.questions[quizIndex].options.map((option, optionIndex) => (
+                      <label
+                        key={`${quizIndex}-${optionIndex}`}
+                        className={`cursor-pointer rounded border p-3 text-sm ${
+                          quizAnswers[quizIndex] === optionIndex
+                            ? "border-indigo-500 bg-indigo-50/50 ring-1 ring-indigo-200"
+                            : "border-gray-200 bg-white hover:border-slate-300"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name={`quiz-question-${quizIndex}`}
+                          checked={quizAnswers[quizIndex] === optionIndex}
+                          onChange={() => setQuizAnswers((current) => {
+                            const next = [...current];
+                            next[quizIndex] = optionIndex;
+                            return next;
+                          })}
+                          className="mr-2"
+                        />
+                        {option}
+                      </label>
+                    ))}
+                  </div>
+                  <div className="mt-4 flex flex-wrap justify-between gap-2">
+                    <button
+                      type="button"
+                      className="ui-button ui-button-secondary disabled:opacity-50"
+                      disabled={quizIndex === 0}
+                      onClick={() => setQuizIndex((current) => Math.max(0, current - 1))}
+                    >
+                      Previous
+                    </button>
+                    {quizIndex < quiz.totalQuestions - 1 ? (
+                      <button
+                        type="button"
+                        className="ui-button ui-button-primary"
+                        onClick={() => setQuizIndex((current) => current + 1)}
+                      >
+                        Next
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="ui-button border border-green-200 bg-green-50 text-green-800 disabled:opacity-60"
+                        disabled={isQuizLoading}
+                        onClick={submitQuiz}
+                      >
+                        Submit quiz
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {quizResult && (
+                <div className="mt-5">
+                  <div className="rounded-xl border border-green-200 bg-green-50 p-4">
+                    <h4 className="text-lg font-semibold">
+                      Score: {quizResult.score}/{quizResult.totalQuestions} ({quizResult.percentage}%)
+                    </h4>
+                    <p className="mt-1 text-sm text-gray-700">
+                      {quizResult.correctAnswers} correct · {quizResult.incorrectAnswers} incorrect · {quizResult.unansweredQuestions} unanswered
+                    </p>
+                  </div>
+                  <div className="mt-3 space-y-3">
+                    {quizResult.review.map((item, index) => (
+                      <div
+                        key={`review-${index}`}
+                        className={`rounded-lg border p-3 ${item.isCorrect ? "border-green-300" : "border-red-300"}`}
+                      >
+                        <p className="font-medium">{index + 1}. {item.question}</p>
+                        <p className="mt-2 text-sm">
+                          Your answer: {item.selectedAnswer === null ? "Unanswered" : item.options[item.selectedAnswer]}
+                        </p>
+                        <p className="text-sm">Correct answer: {item.options[item.correctAnswer]}</p>
+                        <p className="mt-1 text-sm text-gray-700">{item.explanation}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {quizHistory.length > 0 && (
+                <div className="mt-5">
+                  <h4 className="mb-2 font-semibold">Attempt history</h4>
+                  <div className="grid gap-2">
+                    {quizHistory.map((attempt) => (
+                      <button
+                        type="button"
+                        key={attempt.id}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 p-3 text-left transition hover:border-indigo-200 hover:bg-slate-50"
+                        onClick={() => openAttempt(attempt.id)}
+                      >
+                        <span>
+                          <span className="font-medium">{attempt.quizTitle}</span>
+                          <span className="block text-xs text-gray-500">
+                            {formatDate(attempt.submittedAt)}
+                          </span>
+                        </span>
+                        <span className="font-semibold text-indigo-700">
+                          {attempt.score}/{attempt.totalQuestions} ({attempt.percentage}%)
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="grid gap-4 lg:grid-cols-2">
@@ -342,7 +621,7 @@ const Documents = () => {
                   <h3 className="font-semibold">Summary</h3>
                   <button
                     type="button"
-                    className="rounded bg-indigo-600 px-3 py-1.5 text-sm text-white"
+                    className="ui-button ui-button-primary min-h-9"
                     disabled={isAiLoading}
                     onClick={() => generateSummary(Boolean(summary))}
                   >
@@ -360,7 +639,7 @@ const Documents = () => {
                   <h3 className="font-semibold">Important points</h3>
                   <button
                     type="button"
-                    className="rounded bg-indigo-600 px-3 py-1.5 text-sm text-white"
+                    className="ui-button ui-button-primary min-h-9"
                     disabled={isAiLoading}
                     onClick={() => generateImportantPoints(Boolean(importantPoints))}
                   >
@@ -380,7 +659,9 @@ const Documents = () => {
                               <li key={`${key}-${index}`}>
                                 {item.text}
                                 {item.pageNumber ? ` (page ${item.pageNumber})` : ""}
-                                {item.chunkIndex !== null ? ` [chunk ${item.chunkIndex}]` : ""}
+                                {item.chunkIndex !== null && item.chunkIndex !== undefined
+                                  ? ` [chunk ${item.chunkIndex}]`
+                                  : ""}
                               </li>
                             ))}
                           </ul>
@@ -394,7 +675,7 @@ const Documents = () => {
               </div>
             </div>
 
-            <div className="mt-4 rounded-lg border p-4">
+            <div className="mt-4 rounded-xl border border-slate-200 p-4">
               <h3 className="mb-3 font-semibold">Ask about this note</h3>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <input
@@ -403,11 +684,11 @@ const Documents = () => {
                   maxLength={2000}
                   onChange={(event) => setRagQuestion(event.target.value)}
                   placeholder="Ask a question about the selected note"
-                  className="flex-1 rounded-lg border px-3 py-2"
+                  className="min-w-0 flex-1 rounded-lg border px-3 py-2"
                 />
                 <button
                   type="button"
-                  className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60"
+                  className="ui-button ui-button-primary disabled:opacity-60"
                   disabled={isAiLoading || !ragQuestion.trim()}
                   onClick={askAboutNotes}
                 >
@@ -416,10 +697,10 @@ const Documents = () => {
               </div>
 
               {ragAnswer && (
-                <div className="mt-4">
-                  <p className="whitespace-pre-wrap text-sm leading-6">{ragAnswer}</p>
+                <div className="mt-4 rounded-xl bg-slate-50 p-4">
+                  <p className="whitespace-pre-wrap text-sm leading-7 text-slate-700">{ragAnswer}</p>
                   {ragSources.length > 0 && (
-                    <div className="mt-3 rounded bg-gray-50 p-3 text-xs text-gray-600">
+                    <div className="mt-4 rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-600">
                       <p className="mb-1 font-semibold">Sources</p>
                       {ragSources.map((source, index) => (
                         <p key={`${source.documentId}-${source.chunkIndex}-${index}`}>
@@ -440,22 +721,26 @@ const Documents = () => {
           </section>
         )}
 
-        <section className="rounded-xl bg-white p-5 shadow">
+        <section className="surface-card p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-semibold">Uploaded documents</h2>
-            <button type="button" className="text-sm text-indigo-700" onClick={fetchDocuments}>
+            <button type="button" className="text-sm font-medium text-indigo-700 hover:text-indigo-900" onClick={fetchDocuments}>
               Refresh
             </button>
           </div>
 
           {isLoading && <p role="status" className="py-6 text-gray-600">Loading documents...</p>}
           {!isLoading && documents.length === 0 && (
-            <p className="py-8 text-center text-gray-600">No documents uploaded yet.</p>
+            <div className="rounded-xl border border-dashed border-slate-200 py-10 text-center">
+              <FiFileText className="mx-auto mb-3 text-2xl text-slate-400" aria-hidden="true" />
+              <p className="font-medium text-slate-700">No documents yet</p>
+              <p className="mt-1 text-sm text-slate-500">Upload your first note to start learning from it.</p>
+            </div>
           )}
 
           <div className="grid gap-4">
             {documents.map((documentItem) => (
-              <article key={documentItem.id} className="rounded-lg border p-4">
+              <article key={documentItem.id} className="rounded-xl border border-slate-200 p-4 transition hover:border-slate-300">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0">
                     <h3 className="break-words font-semibold">{documentItem.originalName}</h3>
@@ -490,12 +775,12 @@ const Documents = () => {
                       <p className="mt-1 text-sm text-red-700">{documentItem.extractionError}</p>
                     )}
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {documentItem.extractionStatus === "completed" &&
                       documentItem.ragStatus !== "ready" && (
                         <button
                           type="button"
-                          className="rounded bg-amber-600 px-3 py-2 text-sm text-white disabled:opacity-60"
+                          className="ui-button border border-amber-200 bg-amber-50 text-amber-800 disabled:opacity-60"
                           disabled={processingDocumentId === documentItem.id}
                           onClick={() => retryDocumentProcessing(documentItem)}
                         >
@@ -506,8 +791,8 @@ const Documents = () => {
                       type="button"
                       className={`rounded px-3 py-2 text-sm ${
                         selectedDocumentId === documentItem.id
-                          ? "bg-emerald-700 text-white"
-                          : "bg-emerald-100 text-emerald-800"
+                          ? "border border-indigo-600 bg-indigo-600 text-white"
+                          : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                       }`}
                       onClick={() => selectDocument(documentItem)}
                     >
@@ -515,14 +800,14 @@ const Documents = () => {
                     </button>
                     <button
                       type="button"
-                      className="rounded bg-indigo-600 px-3 py-2 text-sm text-white"
+                      className="ui-button ui-button-secondary"
                       onClick={() => openPreview(documentItem.id)}
                     >
                       View text
                     </button>
                     <button
                       type="button"
-                      className="rounded bg-red-600 px-3 py-2 text-sm text-white"
+                      className="ui-button border border-red-200 bg-red-50 text-red-700 hover:bg-red-100"
                       onClick={() => deleteDocument(documentItem)}
                     >
                       Delete
